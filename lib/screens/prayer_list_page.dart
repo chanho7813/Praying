@@ -1,0 +1,367 @@
+/// prayer_list_page.dart
+///
+/// 역할: 기도 제목 목록을 표시하는 메인 페이지.
+///       전체/진행 중/응답됨 필터, 기도 제목 추가/편집/삭제/상태 변경을 지원한다.
+/// 주요 클래스: PrayerListPage, _PrayerListPageState
+/// 연관 파일: lib/services/data_service.dart, lib/models/prayer_topic.dart,
+///            lib/screens/add_prayer_page.dart
+import 'package:flutter/material.dart';
+import '../main.dart';
+import '../models/prayer_topic.dart';
+import '../l10n/app_strings.dart';
+import '../themes/ui_colors.dart';
+import '../widgets/page_header.dart';
+import 'add_prayer_page.dart';
+
+/// PrayerListPage
+///
+/// 역할: 기도 제목 목록 화면의 StatefulWidget.
+///       상단 필터 칩과 기도 제목 카드 리스트를 표시한다.
+class PrayerListPage extends StatefulWidget {
+  const PrayerListPage({Key? key}) : super(key: key);
+
+  @override
+  State<PrayerListPage> createState() => _PrayerListPageState();
+}
+
+class _PrayerListPageState extends State<PrayerListPage> {
+  // 현재 선택된 필터: 'all', 'active', 'answered'
+  String _filter = 'all';
+
+  /// _getFilteredPrayers
+  ///
+  /// 역할: 현재 필터에 따라 기도 제목 목록을 반환한다.
+  List<PrayerTopic> _getFilteredPrayers() {
+    switch (_filter) {
+      case 'active':
+        return dataService.getActivePrayers();
+      case 'answered':
+        return dataService.getAnsweredPrayers();
+      default:
+        return dataService.getAllPrayers();
+    }
+  }
+
+  /// _navigateToAdd
+  ///
+  /// 역할: 기도 제목 추가 페이지로 이동하고, 돌아오면 목록을 새로고침한다.
+  Future<void> _navigateToAdd() async {
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const AddPrayerPage()),
+    );
+    if (result == true) setState(() {});
+  }
+
+  /// _navigateToEdit
+  ///
+  /// 역할: 기도 제목 편집 페이지로 이동하고, 돌아오면 목록을 새로고침한다.
+  Future<void> _navigateToEdit(PrayerTopic prayer) async {
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => AddPrayerPage(prayer: prayer)),
+    );
+    if (result == true) setState(() {});
+  }
+
+  /// _toggleAnswered
+  ///
+  /// 역할: 기도 제목의 응답 상태를 토글하고 목록을 새로고침한다.
+  Future<void> _toggleAnswered(PrayerTopic prayer) async {
+    await dataService.toggleAnswered(prayer.id);
+    setState(() {});
+  }
+
+  /// _deletePrayer
+  ///
+  /// 역할: 삭제 확인 다이얼로그를 표시하고, 확인 시 기도 제목을 삭제한다.
+  Future<void> _deletePrayer(PrayerTopic prayer) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text(S.deleteConfirm),
+        content: Text(S.deleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(S.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(S.delete, style: const TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await dataService.deletePrayer(prayer.id);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(S.prayerDeleted)),
+      );
+      setState(() {});
+    }
+  }
+
+  /// _formatDate
+  ///
+  /// 역할: DateTime을 'YYYY.MM.DD' 형식으로 변환한다.
+  String _formatDate(DateTime date) {
+    return '${date.year}.${date.month.toString().padLeft(2, '0')}.${date.day.toString().padLeft(2, '0')}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final uiColors = context.uiColors;
+    final primaryColor = Theme.of(context).colorScheme.primary;
+    final prayers = _getFilteredPrayers();
+
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // [페이지 헤더]
+            PageHeader(
+              title: S.prayerListTitle,
+              subtitle: S.prayerListSubtitle,
+              icon: Icons.volunteer_activism_rounded,
+            ),
+
+            // [필터 칩]: 전체 / 진행 중 / 응답됨
+            Row(
+              children: [
+                _buildFilterChip('all', S.allPrayers, uiColors, primaryColor),
+                const SizedBox(width: 8),
+                _buildFilterChip('active', S.activePrayers, uiColors, primaryColor),
+                const SizedBox(width: 8),
+                _buildFilterChip('answered', S.answeredPrayers, uiColors, primaryColor),
+              ],
+            ),
+            const SizedBox(height: 8),
+
+            // [카운트 표시]
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Text(
+                S.prayerCount(prayers.length),
+                style: TextStyle(fontSize: 13, color: uiColors.sectionCount),
+              ),
+            ),
+
+            // [기도 제목 목록 또는 빈 상태]
+            if (prayers.isEmpty)
+              _buildEmptyState(uiColors)
+            else
+              ...prayers.map((prayer) => _buildPrayerCard(prayer, uiColors, primaryColor)),
+          ],
+        ),
+      ),
+      // [FAB]: 기도 제목 추가 버튼
+      floatingActionButton: FloatingActionButton(
+        onPressed: _navigateToAdd,
+        backgroundColor: primaryColor,
+        child: const Icon(Icons.add, color: Colors.white),
+      ),
+    );
+  }
+
+  /// _buildFilterChip
+  ///
+  /// 역할: 필터 칩 위젯을 생성한다. 선택 상태에 따라 배경/텍스트 색상이 변경된다.
+  Widget _buildFilterChip(
+    String filter,
+    String label,
+    UIColors uiColors,
+    Color primaryColor,
+  ) {
+    final isSelected = _filter == filter;
+    return GestureDetector(
+      onTap: () => setState(() => _filter = filter),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? primaryColor : uiColors.chipBackground,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: isSelected ? Colors.white : uiColors.chipText,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// _buildEmptyState
+  ///
+  /// 역할: 기도 제목이 없을 때 빈 상태 안내를 표시한다.
+  Widget _buildEmptyState(UIColors uiColors) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 80),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: uiColors.emptyStateIconBackground(),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.volunteer_activism_rounded,
+                size: 48,
+                color: uiColors.emptyStateIcon,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              S.noPrayersYet,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: uiColors.emptyStateText,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              S.addFirstPrayer,
+              style: TextStyle(
+                fontSize: 14,
+                color: uiColors.disabledText,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// _buildPrayerCard
+  ///
+  /// 역할: 개별 기도 제목 카드를 렌더링한다.
+  ///       탭: 편집, 길게 누르기: 팝업 메뉴 (응답 토글, 삭제)
+  Widget _buildPrayerCard(
+    PrayerTopic prayer,
+    UIColors uiColors,
+    Color primaryColor,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: GestureDetector(
+        onTap: () => _navigateToEdit(prayer),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: uiColors.cardBackground,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: uiColors.cardShadows,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // [상단]: 제목 + 메뉴 버튼
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // [응답 상태 아이콘]
+                  Container(
+                    margin: const EdgeInsets.only(top: 2, right: 12),
+                    child: Icon(
+                      prayer.isAnswered
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked,
+                      color: prayer.isAnswered ? Colors.green : uiColors.disabledText,
+                      size: 22,
+                    ),
+                  ),
+                  // [제목 + 날짜]
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          prayer.title,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: uiColors.cardTitle,
+                            decoration: prayer.isAnswered
+                                ? TextDecoration.lineThrough
+                                : null,
+                          ),
+                        ),
+                        if (prayer.content.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            prayer.content,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: uiColors.cardSubtitle,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 8),
+                        Text(
+                          _formatDate(prayer.createdAt),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: uiColors.sectionCount,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // [팝업 메뉴]
+                  PopupMenuButton<String>(
+                    icon: Icon(Icons.more_vert, color: uiColors.listTileTrailingIcon, size: 20),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    onSelected: (value) {
+                      if (value == 'toggle') _toggleAnswered(prayer);
+                      if (value == 'delete') _deletePrayer(prayer);
+                    },
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                        value: 'toggle',
+                        child: Row(
+                          children: [
+                            Icon(
+                              prayer.isAnswered ? Icons.refresh : Icons.check_circle_outline,
+                              size: 20,
+                              color: primaryColor,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(prayer.isAnswered ? S.markActive : S.markAnswered),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem(
+                        value: 'delete',
+                        child: Row(
+                          children: [
+                            const Icon(Icons.delete_outline, size: 20, color: Colors.red),
+                            const SizedBox(width: 8),
+                            Text(S.delete, style: const TextStyle(color: Colors.red)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,159 @@
+/// main.dart
+///
+/// 역할: Praying 앱의 진입점.
+///       Hive 초기화, 전역 상태(테마/언어) 설정, 2탭 메인 화면을 구성한다.
+/// 주요 클래스: MyApp, MainPage
+/// 연관 파일: lib/services/data_service.dart, lib/screens/*.dart,
+///            lib/themes/color_themes.dart, lib/l10n/app_strings.dart
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'services/data_service.dart';
+import 'themes/color_themes.dart';
+import 'l10n/app_strings.dart';
+import 'screens/splash_screen.dart';
+import 'screens/prayer_list_page.dart';
+import 'screens/settings_page.dart';
+
+/// 전역 DataService 싱글턴
+late DataService dataService;
+
+/// 전역 테마 상태 — ValueListenableBuilder로 앱 전체 테마 즉시 반영
+final ValueNotifier<AppColorTheme> themeNotifier =
+    ValueNotifier<AppColorTheme>(AppColorThemes.white);
+
+/// main
+///
+/// 역할: 앱 부트스트랩 — DataService 초기화 후 MyApp을 실행한다.
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // [DataService 초기화]: Hive 초기화 + Box 열기
+  dataService = DataService();
+  await dataService.init();
+
+  // [테마 복원]: 저장된 테마 이름으로 themeNotifier 초기화
+  final savedTheme = dataService.getCurrentTheme();
+  themeNotifier.value = AppColorThemes.getByName(savedTheme) ?? AppColorThemes.white;
+
+  // [언어 복원]: 저장된 언어 코드로 languageNotifier 초기화
+  final savedLang = dataService.getLanguage();
+  languageNotifier.value = savedLang;
+
+  runApp(const MyApp());
+}
+
+/// MyApp
+///
+/// 역할: 앱의 루트 위젯.
+///       themeNotifier와 languageNotifier를 구독하여 테마/언어 변경 시
+///       전체 위젯 트리를 재빌드한다.
+class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<AppColorTheme>(
+      valueListenable: themeNotifier,
+      builder: (context, currentTheme, _) {
+        return ValueListenableBuilder<String>(
+          valueListenable: languageNotifier,
+          builder: (context, currentLang, _) {
+            return MaterialApp(
+              title: 'Praying',
+              debugShowCheckedModeBanner: false,
+              theme: currentTheme.toThemeData(),
+              home: const SplashScreen(),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+/// MainPage
+///
+/// 역할: 2탭 하단 내비게이션 구조의 메인 화면.
+///       탭: 기도 목록 / 설정
+class MainPage extends StatefulWidget {
+  const MainPage({Key? key}) : super(key: key);
+
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> {
+  // 현재 선택된 탭 인덱스
+  int _currentIndex = 0;
+
+  // 탭 페이지 목록 — IndexedStack으로 상태 유지
+  final List<Widget> _pages = const [
+    PrayerListPage(),
+    SettingsPage(),
+  ];
+
+  /// _onBackPressed
+  ///
+  /// 역할: 뒤로가기 시 앱 종료 확인 다이얼로그를 표시한다.
+  Future<bool> _onBackPressed() async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text(S.exitApp),
+        content: Text(S.exitConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(S.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(S.exitAction),
+          ),
+        ],
+      ),
+    );
+    if (result == true) {
+      SystemNavigator.pop();
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _onBackPressed();
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: IndexedStack(
+            index: _currentIndex,
+            children: _pages,
+          ),
+        ),
+        bottomNavigationBar: ValueListenableBuilder<String>(
+          valueListenable: languageNotifier,
+          builder: (context, _, __) {
+            return BottomNavigationBar(
+              currentIndex: _currentIndex,
+              onTap: (index) => setState(() => _currentIndex = index),
+              items: [
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.volunteer_activism_rounded),
+                  label: S.prayers,
+                ),
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.tune_rounded),
+                  label: S.settings,
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
