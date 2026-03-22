@@ -14,10 +14,13 @@ import '../themes/ui_colors.dart';
 ///
 /// 역할: 기도 제목 추가/편집 화면.
 class AddPrayerPage extends StatefulWidget {
+  /// 카테고리 (추가 모드에서 사용)
+  final String category;
+
   /// null이면 추가 모드, 있으면 편집 모드
   final PrayerTopic? prayer;
 
-  const AddPrayerPage({Key? key, this.prayer}) : super(key: key);
+  const AddPrayerPage({Key? key, required this.category, this.prayer}) : super(key: key);
 
   @override
   State<AddPrayerPage> createState() => _AddPrayerPageState();
@@ -65,7 +68,7 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
       await dataService.updatePrayer(updated);
     } else {
       // [추가 모드]: 새 기도 제목 생성
-      await dataService.addPrayer(title: title, content: content);
+      await dataService.addPrayer(category: widget.category, title: title, content: content);
     }
 
     if (!mounted) return;

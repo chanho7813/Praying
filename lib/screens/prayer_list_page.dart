@@ -18,7 +18,10 @@ import 'add_prayer_page.dart';
 /// 역할: 기도 제목 목록 화면의 StatefulWidget.
 ///       상단 필터 칩과 기도 제목 카드 리스트를 표시한다.
 class PrayerListPage extends StatefulWidget {
-  const PrayerListPage({Key? key}) : super(key: key);
+  /// 카테고리: 'praise', 'thanks', 'intercession', 'confession', 'petition'
+  final String category;
+
+  const PrayerListPage({Key? key, required this.category}) : super(key: key);
 
   @override
   State<PrayerListPage> createState() => _PrayerListPageState();
@@ -28,17 +31,31 @@ class _PrayerListPageState extends State<PrayerListPage> {
   // 현재 선택된 필터: 'all', 'active', 'answered'
   String _filter = 'all';
 
+  /// _categoryIcon
+  ///
+  /// 역할: 카테고리에 맞는 아이콘을 반환한다.
+  static IconData _categoryIcon(String category) {
+    switch (category) {
+      case 'praise':       return Icons.music_note_rounded;
+      case 'thanks':       return Icons.favorite_rounded;
+      case 'intercession': return Icons.people_rounded;
+      case 'confession':   return Icons.person_rounded;
+      case 'petition':     return Icons.front_hand_rounded;
+      default:             return Icons.volunteer_activism_rounded;
+    }
+  }
+
   /// _getFilteredPrayers
   ///
   /// 역할: 현재 필터에 따라 기도 제목 목록을 반환한다.
   List<PrayerTopic> _getFilteredPrayers() {
     switch (_filter) {
       case 'active':
-        return dataService.getActivePrayers();
+        return dataService.getActivePrayersByCategory(widget.category);
       case 'answered':
-        return dataService.getAnsweredPrayers();
+        return dataService.getAnsweredPrayersByCategory(widget.category);
       default:
-        return dataService.getAllPrayers();
+        return dataService.getPrayersByCategory(widget.category);
     }
   }
 
@@ -48,7 +65,7 @@ class _PrayerListPageState extends State<PrayerListPage> {
   Future<void> _navigateToAdd() async {
     final result = await Navigator.push<bool>(
       context,
-      MaterialPageRoute(builder: (_) => const AddPrayerPage()),
+      MaterialPageRoute(builder: (_) => AddPrayerPage(category: widget.category)),
     );
     if (result == true) setState(() {});
   }
@@ -59,7 +76,7 @@ class _PrayerListPageState extends State<PrayerListPage> {
   Future<void> _navigateToEdit(PrayerTopic prayer) async {
     final result = await Navigator.push<bool>(
       context,
-      MaterialPageRoute(builder: (_) => AddPrayerPage(prayer: prayer)),
+      MaterialPageRoute(builder: (_) => AddPrayerPage(category: widget.category, prayer: prayer)),
     );
     if (result == true) setState(() {});
   }
@@ -127,9 +144,9 @@ class _PrayerListPageState extends State<PrayerListPage> {
           children: [
             // [페이지 헤더]
             PageHeader(
-              title: S.prayerListTitle,
-              subtitle: S.prayerListSubtitle,
-              icon: Icons.volunteer_activism_rounded,
+              title: S.categoryTitle(widget.category),
+              subtitle: S.categorySubtitle(widget.category),
+              icon: _categoryIcon(widget.category),
             ),
 
             // [필터 칩]: 전체 / 진행 중 / 응답됨
@@ -216,7 +233,7 @@ class _PrayerListPageState extends State<PrayerListPage> {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.volunteer_activism_rounded,
+                _categoryIcon(widget.category),
                 size: 48,
                 color: uiColors.emptyStateIcon,
               ),

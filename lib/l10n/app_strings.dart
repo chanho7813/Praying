@@ -15,8 +15,12 @@ class S {
   static bool get _en => languageNotifier.value == 'en';
 
   // ── 하단 탭 ──────────────────────────────────────────────────
-  static String get prayers  => _en ? 'Prayers'  : '기도';
-  static String get settings => _en ? 'Settings' : '설정';
+  static String get praise       => _en ? 'Praise'       : '찬양';
+  static String get thanks       => _en ? 'Thanks'       : '감사';
+  static String get intercession => _en ? 'Intercession' : '중보';
+  static String get confession   => _en ? 'Confession'   : '자백';
+  static String get petition     => _en ? 'Petition'     : '간구';
+  static String get settings     => _en ? 'Settings'     : '설정';
 
   // ── 공통 ─────────────────────────────────────────────────────
   static String get cancel => _en ? 'Cancel' : '취소';
@@ -31,10 +35,31 @@ class S {
   static String get exitAction  => _en ? 'Exit'                            : '종료';
 
   // ── 기도 목록 페이지 ─────────────────────────────────────────
-  static String get prayerListTitle    => _en ? 'My Prayers'                        : '나의 기도';
-  static String get prayerListSubtitle => _en ? 'Bring your requests before God'    : '기도 제목을 하나님께 올려드리세요';
   static String get noPrayersYet       => _en ? 'No prayer requests yet'            : '아직 기도 제목이 없습니다';
   static String get addFirstPrayer     => _en ? 'Tap + to add your first prayer'    : '+ 버튼을 눌러 첫 기도 제목을 추가하세요';
+
+  // ── 카테고리별 페이지 제목/부제목 ──────────────────────────────
+  static String categoryTitle(String category) {
+    switch (category) {
+      case 'praise':       return _en ? 'Praise'       : '찬양';
+      case 'thanks':       return _en ? 'Thanksgiving'  : '감사';
+      case 'intercession': return _en ? 'Intercession' : '중보기도';
+      case 'confession':   return _en ? 'Confession'   : '자백';
+      case 'petition':     return _en ? 'Petition'     : '간구';
+      default:             return _en ? 'Prayers'      : '기도';
+    }
+  }
+
+  static String categorySubtitle(String category) {
+    switch (category) {
+      case 'praise':       return _en ? 'Lift your praises to God'              : '하나님께 찬양을 올려드리세요';
+      case 'thanks':       return _en ? 'Give thanks in all circumstances'      : '범사에 감사하세요';
+      case 'intercession': return _en ? 'Pray for others with love'             : '사랑으로 다른 사람을 위해 기도하세요';
+      case 'confession':   return _en ? 'Come before God with a humble heart'   : '겸손한 마음으로 하나님 앞에 나아가세요';
+      case 'petition':     return _en ? 'Bring your requests before God'        : '기도 제목을 하나님께 올려드리세요';
+      default:             return _en ? 'Bring your requests before God'        : '기도 제목을 하나님께 올려드리세요';
+    }
+  }
   static String prayerCount(int n)     => _en ? '$n prayer${n == 1 ? '' : 's'}'     : '기도 $n개';
   static String get allPrayers         => _en ? 'All'                               : '전체';
   static String get activePrayers      => _en ? 'Active'                            : '진행 중';

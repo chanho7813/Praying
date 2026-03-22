@@ -14,6 +14,9 @@ class PrayerTopic {
   /// 고유 식별자 (UUID)
   final String id;
 
+  /// 카테고리: 'praise', 'thanks', 'intercession', 'confession', 'petition'
+  final String category;
+
   /// 기도 제목
   final String title;
 
@@ -31,6 +34,7 @@ class PrayerTopic {
 
   const PrayerTopic({
     required this.id,
+    required this.category,
     required this.title,
     this.content = '',
     required this.createdAt,
@@ -49,6 +53,7 @@ class PrayerTopic {
   }) {
     return PrayerTopic(
       id: id,
+      category: category,
       title: title ?? this.title,
       content: content ?? this.content,
       createdAt: createdAt,
@@ -69,6 +74,7 @@ class PrayerTopicAdapter extends TypeAdapter<PrayerTopic> {
   @override
   PrayerTopic read(BinaryReader reader) {
     final id = reader.readString();
+    final category = reader.readString();
     final title = reader.readString();
     final content = reader.readString();
     final createdAtMillis = reader.readInt();
@@ -78,6 +84,7 @@ class PrayerTopicAdapter extends TypeAdapter<PrayerTopic> {
 
     return PrayerTopic(
       id: id,
+      category: category,
       title: title,
       content: content,
       createdAt: DateTime.fromMillisecondsSinceEpoch(createdAtMillis),
@@ -91,6 +98,7 @@ class PrayerTopicAdapter extends TypeAdapter<PrayerTopic> {
   @override
   void write(BinaryWriter writer, PrayerTopic obj) {
     writer.writeString(obj.id);
+    writer.writeString(obj.category);
     writer.writeString(obj.title);
     writer.writeString(obj.content);
     writer.writeInt(obj.createdAt.millisecondsSinceEpoch);

@@ -88,7 +88,11 @@ class _MainPageState extends State<MainPage> {
 
   // 탭 페이지 목록 — IndexedStack으로 상태 유지
   final List<Widget> _pages = const [
-    PrayerListPage(),
+    PrayerListPage(category: 'praise'),
+    PrayerListPage(category: 'thanks'),
+    PrayerListPage(category: 'intercession'),
+    PrayerListPage(category: 'confession'),
+    PrayerListPage(category: 'petition'),
     SettingsPage(),
   ];
 
@@ -142,8 +146,24 @@ class _MainPageState extends State<MainPage> {
               onTap: (index) => setState(() => _currentIndex = index),
               items: [
                 BottomNavigationBarItem(
-                  icon: const Icon(Icons.volunteer_activism_rounded),
-                  label: S.prayers,
+                  icon: const Icon(Icons.music_note_rounded),
+                  label: S.praise,
+                ),
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.favorite_rounded),
+                  label: S.thanks,
+                ),
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.people_rounded),
+                  label: S.intercession,
+                ),
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.person_rounded),
+                  label: S.confession,
+                ),
+                BottomNavigationBarItem(
+                  icon: const Icon(Icons.front_hand_rounded),
+                  label: S.petition,
                 ),
                 BottomNavigationBarItem(
                   icon: const Icon(Icons.tune_rounded),

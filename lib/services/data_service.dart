@@ -40,29 +40,38 @@ class DataService {
     return prayers;
   }
 
-  /// getActivePrayers
+  /// getPrayersByCategory
   ///
-  /// 역할: 진행 중인 기도 제목만 최신순으로 반환한다.
-  List<PrayerTopic> getActivePrayers() {
-    return getAllPrayers().where((p) => !p.isAnswered).toList();
+  /// 역할: 특정 카테고리의 기도 제목을 최신순으로 반환한다.
+  List<PrayerTopic> getPrayersByCategory(String category) {
+    return getAllPrayers().where((p) => p.category == category).toList();
   }
 
-  /// getAnsweredPrayers
+  /// getActivePrayersByCategory
   ///
-  /// 역할: 응답된 기도 제목만 최신순으로 반환한다.
-  List<PrayerTopic> getAnsweredPrayers() {
-    return getAllPrayers().where((p) => p.isAnswered).toList();
+  /// 역할: 특정 카테고리의 진행 중인 기도 제목만 최신순으로 반환한다.
+  List<PrayerTopic> getActivePrayersByCategory(String category) {
+    return getPrayersByCategory(category).where((p) => !p.isAnswered).toList();
+  }
+
+  /// getAnsweredPrayersByCategory
+  ///
+  /// 역할: 특정 카테고리의 응답된 기도 제목만 최신순으로 반환한다.
+  List<PrayerTopic> getAnsweredPrayersByCategory(String category) {
+    return getPrayersByCategory(category).where((p) => p.isAnswered).toList();
   }
 
   /// addPrayer
   ///
   /// 역할: 새 기도 제목을 생성하여 Hive에 저장한다.
   Future<PrayerTopic> addPrayer({
+    required String category,
     required String title,
     String content = '',
   }) async {
     final prayer = PrayerTopic(
       id: _uuid.v4(),
+      category: category,
       title: title,
       content: content,
       createdAt: DateTime.now(),
