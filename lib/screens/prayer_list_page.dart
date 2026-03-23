@@ -33,6 +33,10 @@ class _PrayerListPageState extends State<PrayerListPage> {
   // 현재 선택된 필터: 'all', 'active', 'answered'
   String _filter = 'all';
 
+  /// 중보/간구만 진행 중/응답됨 필터를 표시한다
+  bool get _hasStatusFilter =>
+      widget.category == 'intercession' || widget.category == 'petition';
+
   /// _categoryIcon
   ///
   /// 역할: 카테고리에 맞는 아이콘을 반환한다.
@@ -151,16 +155,17 @@ class _PrayerListPageState extends State<PrayerListPage> {
               icon: _categoryIcon(widget.category),
             ),
 
-            // [필터 칩]: 전체 / 진행 중 / 응답됨
-            Row(
-              children: [
-                _buildFilterChip('all', S.allPrayers, uiColors, primaryColor),
-                const SizedBox(width: 8),
-                _buildFilterChip('active', S.activePrayers, uiColors, primaryColor),
-                const SizedBox(width: 8),
-                _buildFilterChip('answered', S.answeredPrayers, uiColors, primaryColor),
-              ],
-            ),
+            // [필터 칩]: 중보/간구만 전체/진행 중/응답됨 필터 표시
+            if (_hasStatusFilter)
+              Row(
+                children: [
+                  _buildFilterChip('all', S.allPrayers, uiColors, primaryColor),
+                  const SizedBox(width: 8),
+                  _buildFilterChip('active', S.activePrayers, uiColors, primaryColor),
+                  const SizedBox(width: 8),
+                  _buildFilterChip('answered', S.answeredPrayers, uiColors, primaryColor),
+                ],
+              ),
             const SizedBox(height: 8),
 
             // [카운트 표시]

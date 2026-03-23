@@ -43,7 +43,7 @@ class S {
     switch (category) {
       case 'praise':       return _en ? 'Praise'       : '찬양';
       case 'thanks':       return _en ? 'Thanksgiving'  : '감사';
-      case 'intercession': return _en ? 'Intercession' : '중보기도';
+      case 'intercession': return _en ? 'Intercession' : '중보';
       case 'confession':   return _en ? 'Confession'   : '자백';
       case 'petition':     return _en ? 'Petition'     : '간구';
       default:             return _en ? 'Prayers'      : '기도';
