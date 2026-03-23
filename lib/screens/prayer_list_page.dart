@@ -11,6 +11,8 @@ import '../models/prayer_topic.dart';
 import '../l10n/app_strings.dart';
 import '../themes/ui_colors.dart';
 import '../widgets/page_header.dart';
+import '../widgets/bible_verse_chips.dart';
+import '../services/bible_reference_parser.dart';
 import 'add_prayer_page.dart';
 
 /// PrayerListPage
@@ -327,6 +329,12 @@ class _PrayerListPageState extends State<PrayerListPage> {
                             ),
                           ),
                         ],
+                        // [성경 참조 칩]
+                        if (prayer.content.isNotEmpty)
+                          Builder(builder: (_) {
+                            final refs = BibleReferenceParser.findAll(prayer.content);
+                            return BibleVerseChips(references: refs);
+                          }),
                         const SizedBox(height: 8),
                         Text(
                           _formatDate(prayer.createdAt),

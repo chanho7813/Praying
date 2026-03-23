@@ -8,6 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'services/data_service.dart';
+import 'services/bible_service.dart';
 import 'themes/color_themes.dart';
 import 'l10n/app_strings.dart';
 import 'screens/splash_screen.dart';
@@ -16,6 +17,9 @@ import 'screens/settings_page.dart';
 
 /// 전역 DataService 싱글턴
 late DataService dataService;
+
+/// 전역 BibleService 싱글턴
+late BibleService bibleService;
 
 /// 전역 테마 상태 — ValueListenableBuilder로 앱 전체 테마 즉시 반영
 final ValueNotifier<AppColorTheme> themeNotifier =
@@ -30,6 +34,10 @@ void main() async {
   // [DataService 초기화]: Hive 초기화 + Box 열기
   dataService = DataService();
   await dataService.init();
+
+  // [BibleService 초기화]: KRV 성경 JSON 로드
+  bibleService = BibleService();
+  await bibleService.init();
 
   // [테마 복원]: 저장된 테마 이름으로 themeNotifier 초기화
   final savedTheme = dataService.getCurrentTheme();

@@ -78,6 +78,10 @@ class S {
   static String get deleteConfirm    => _en ? 'Delete this prayer?'             : '이 기도 제목을 삭제하시겠습니까?';
   static String get deleteConfirmBody=> _en ? 'This action cannot be undone.'   : '이 작업은 되돌릴 수 없습니다.';
 
+  // ── 성경 말씀 참조 ──────────────────────────────────────────────
+  static String get bibleVerses    => _en ? 'Bible Verses'            : '성경 말씀';
+  static String get verseNotFound  => _en ? 'Verse not found'         : '구절을 찾을 수 없습니다';
+
   // ── 설정 페이지 ───────────────────────────────────────────────
   static String get settingsTitle    => _en ? 'Settings'                  : '환경 설정';
   static String get settingsSubtitle => _en ? 'Manage your app settings'  : '앱 설정을 관리하세요';

@@ -4,11 +4,14 @@
 ///       prayer 파라미터가 null이면 추가 모드, 있으면 편집 모드로 동작한다.
 /// 주요 클래스: AddPrayerPage, _AddPrayerPageState
 /// 연관 파일: lib/services/data_service.dart, lib/models/prayer_topic.dart
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models/prayer_topic.dart';
 import '../l10n/app_strings.dart';
 import '../themes/ui_colors.dart';
+import '../services/bible_reference_parser.dart';
+import '../widgets/bible_verse_card.dart';
 
 /// AddPrayerPage
 ///
@@ -31,15 +34,36 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
   late final TextEditingController _contentController;
   bool get _isEditing => widget.prayer != null;
 
+  // 성경 참조 감지
+  List<BibleReference> _detectedRefs = [];
+  Timer? _debounceTimer;
+
   @override
   void initState() {
     super.initState();
     _titleController = TextEditingController(text: widget.prayer?.title ?? '');
     _contentController = TextEditingController(text: widget.prayer?.content ?? '');
+    _contentController.addListener(_onContentChanged);
+    // 초기 내용에서 참조 감지
+    _detectReferences(_contentController.text);
+  }
+
+  void _onContentChanged() {
+    _debounceTimer?.cancel();
+    _debounceTimer = Timer(const Duration(milliseconds: 500), () {
+      _detectReferences(_contentController.text);
+    });
+  }
+
+  void _detectReferences(String text) {
+    final refs = BibleReferenceParser.findAll(text);
+    if (mounted) setState(() => _detectedRefs = refs);
   }
 
   @override
   void dispose() {
+    _debounceTimer?.cancel();
+    _contentController.removeListener(_onContentChanged);
     _titleController.dispose();
     _contentController.dispose();
     super.dispose();
@@ -152,6 +176,43 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                 ),
               ),
             ),
+
+            // [감지된 성경 말씀]
+            if (_detectedRefs.isNotEmpty) ...[
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Icon(Icons.menu_book_rounded,
+                      size: 16, color: primaryColor.withValues(alpha: 0.7)),
+                  const SizedBox(width: 6),
+                  Text(
+                    S.bibleVerses,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: primaryColor,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: uiColors.cardBackground,
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: uiColors.cardShadows,
+                ),
+                child: Column(
+                  children: _detectedRefs
+                      .map((ref) => BibleVerseCard(
+                            reference: ref,
+                            bibleService: bibleService,
+                          ))
+                      .toList(),
+                ),
+              ),
+            ],
           ],
         ),
       ),
