@@ -55,7 +55,7 @@ class S {
       case 'praise':       return _en ? 'Let everything that has breath praise the LORD. (Ps 150:6)'                                                                                : '호흡이 있는 자마다 여호와를 찬양할지어다 (시편 150:6)';
       case 'thanks':       return _en ? 'Give thanks in all circumstances. (1 Thess 5:18)'                                                                                                   : '범사에 감사하라 (살전 5:18)';
       case 'intercession': return _en ? 'Requests, prayers, intercession and thanksgiving be made for everyone. (1 Tim 2:1)'                                                          : '모든 사람을 위하여 간구와 기도와 도고와 감사를 하되 (딤전 2:1)';
-      case 'confession':   return _en ? 'I acknowledged my sin to you and did not cover up my iniquity. (Ps 32:5)'                                                                    : '내가 이르기를 내 허물을 여호와께 자복하리라 하고 주께 내 죄를 아뢰고 내 죄악을 숨기지 아니하였더니 곧 주께서 내 죄의 악을 사하셨나이다 (시편 32:5)';
+      case 'confession':   return _en ? 'I did not cover up my iniquity, and you forgave the guilt of my sin. (Ps 32:5)'                                                                : '내 죄악을 숨기지 아니하였더니 곧 주께서 내 죄의 악을 사하셨나이다 (시편 32:5)';
       case 'petition':     return _en ? 'In everything, by prayer and petition, with thanksgiving, present your requests to God. (Phil 4:6)'                                           : '모든 일에 기도와 간구로 너희 구할 것을 감사함으로 하나님께 아뢰라 (빌 4:6)';
       default:             return _en ? 'Bring your requests before God'                                                                                                             : '기도 제목을 하나님께 올려드리세요';
     }
