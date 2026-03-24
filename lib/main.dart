@@ -1,10 +1,10 @@
-/// main.dart
-///
-/// 역할: Praying 앱의 진입점.
-///       Hive 초기화, 전역 상태(테마/언어) 설정, 2탭 메인 화면을 구성한다.
-/// 주요 클래스: MyApp, MainPage
-/// 연관 파일: lib/services/data_service.dart, lib/screens/*.dart,
-///            lib/themes/color_themes.dart, lib/l10n/app_strings.dart
+// main.dart
+//
+// 역할: Praying 앱의 진입점.
+//       Hive 초기화, 전역 상태(테마/언어) 설정, 2탭 메인 화면을 구성한다.
+// 주요 클래스: MyApp, MainPage
+// 연관 파일: lib/services/data_service.dart, lib/screens/*.dart,
+//            lib/themes/color_themes.dart, lib/l10n/app_strings.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'services/data_service.dart';
@@ -56,7 +56,7 @@ void main() async {
 ///       themeNotifier와 languageNotifier를 구독하여 테마/언어 변경 시
 ///       전체 위젯 트리를 재빌드한다.
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,7 @@ class MyApp extends StatelessWidget {
 /// 역할: 2탭 하단 내비게이션 구조의 메인 화면.
 ///       탭: 기도 목록 / 설정
 class MainPage extends StatefulWidget {
-  const MainPage({Key? key}) : super(key: key);
+  const MainPage({super.key});
 
   @override
   State<MainPage> createState() => _MainPageState();
@@ -148,7 +148,7 @@ class _MainPageState extends State<MainPage> {
         ),
         bottomNavigationBar: ValueListenableBuilder<String>(
           valueListenable: languageNotifier,
-          builder: (context, _, __) {
+          builder: (context, _, _) {
             return BottomNavigationBar(
               currentIndex: _currentIndex,
               onTap: (index) => setState(() => _currentIndex = index),

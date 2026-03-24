@@ -1,9 +1,9 @@
-/// bible_verse_card.dart
-///
-/// 역할: 감지된 성경 구절을 카드 형태로 표시하는 위젯.
-///       좌측 강조선 + 참조명 + 말씀 본문. 탭 시 한/영 전환.
-/// 주요 클래스: BibleVerseCard
-/// 연관 파일: lib/services/bible_reference_parser.dart, lib/services/bible_service.dart
+// bible_verse_card.dart
+//
+// 역할: 감지된 성경 구절을 카드 형태로 표시하는 위젯.
+//       좌측 강조선 + 참조명 + 말씀 본문. 탭 시 한/영 전환.
+// 주요 클래스: BibleVerseCard
+// 연관 파일: lib/services/bible_reference_parser.dart, lib/services/bible_service.dart
 import 'package:flutter/material.dart';
 import '../services/bible_reference_parser.dart';
 import '../services/bible_service.dart';
@@ -18,10 +18,10 @@ class BibleVerseCard extends StatefulWidget {
   final BibleService bibleService;
 
   const BibleVerseCard({
-    Key? key,
+    super.key,
     required this.reference,
     required this.bibleService,
-  }) : super(key: key);
+  });
 
   @override
   State<BibleVerseCard> createState() => _BibleVerseCardState();

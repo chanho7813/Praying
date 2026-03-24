@@ -1,10 +1,10 @@
-/// settings_page.dart
-///
-/// 역할: 앱 전체 설정(언어·테마)을 변경하는 설정 페이지.
-/// 주요 클래스: SettingsPage, _SettingsPageState, _ThemeSelectorDialog, _LanguageSelectorDialog
-/// 연관 파일: main.dart (dataService, themeNotifier, languageNotifier),
-///            themes/color_themes.dart (AppColorThemes),
-///            l10n/app_strings.dart (S — 다국어 문자열)
+// settings_page.dart
+//
+// 역할: 앱 전체 설정(언어·테마)을 변경하는 설정 페이지.
+// 주요 클래스: SettingsPage, _SettingsPageState, _ThemeSelectorDialog, _LanguageSelectorDialog
+// 연관 파일: main.dart (dataService, themeNotifier, languageNotifier),
+//            themes/color_themes.dart (AppColorThemes),
+//            l10n/app_strings.dart (S — 다국어 문자열)
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../themes/color_themes.dart';
@@ -18,7 +18,7 @@ import '../widgets/page_header.dart';
 /// 역할: 앱 설정 화면의 StatefulWidget.
 ///       언어·테마 설정 항목과 버전 정보를 표시한다.
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({Key? key}) : super(key: key);
+  const SettingsPage({super.key});
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();

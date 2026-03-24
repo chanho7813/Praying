@@ -1,9 +1,9 @@
-/// add_prayer_page.dart
-///
-/// 역할: 기도 제목을 추가하거나 편집하는 페이지.
-///       prayer 파라미터가 null이면 추가 모드, 있으면 편집 모드로 동작한다.
-/// 주요 클래스: AddPrayerPage, _AddPrayerPageState
-/// 연관 파일: lib/services/data_service.dart, lib/models/prayer_topic.dart
+// add_prayer_page.dart
+//
+// 역할: 기도 제목을 추가하거나 편집하는 페이지.
+//       prayer 파라미터가 null이면 추가 모드, 있으면 편집 모드로 동작한다.
+// 주요 클래스: AddPrayerPage, _AddPrayerPageState
+// 연관 파일: lib/services/data_service.dart, lib/models/prayer_topic.dart
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../main.dart';
@@ -23,7 +23,7 @@ class AddPrayerPage extends StatefulWidget {
   /// null이면 추가 모드, 있으면 편집 모드
   final PrayerTopic? prayer;
 
-  const AddPrayerPage({Key? key, required this.category, this.prayer}) : super(key: key);
+  const AddPrayerPage({super.key, required this.category, this.prayer});
 
   @override
   State<AddPrayerPage> createState() => _AddPrayerPageState();

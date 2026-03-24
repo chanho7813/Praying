@@ -1,8 +1,8 @@
-/// app_strings.dart
-///
-/// 역할: 앱 전체 UI에서 사용하는 문자열을 한국어/영어 두 언어로 제공하는 정적 다국어 클래스
-/// 주요 클래스: S (정적 getter 모음), languageNotifier (언어 상태 ValueNotifier)
-/// 연관 파일: lib/main.dart (언어 초기화), lib/screens/*.dart (각 화면에서 S.xxx 사용)
+// app_strings.dart
+//
+// 역할: 앱 전체 UI에서 사용하는 문자열을 한국어/영어 두 언어로 제공하는 정적 다국어 클래스
+// 주요 클래스: S (정적 getter 모음), languageNotifier (언어 상태 ValueNotifier)
+// 연관 파일: lib/main.dart (언어 초기화), lib/screens/*.dart (각 화면에서 S.xxx 사용)
 import 'package:flutter/foundation.dart';
 
 /// 앱 언어 상태 — main.dart에서 초기화됨

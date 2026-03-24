@@ -1,9 +1,9 @@
-/// prayer_topic.dart
-///
-/// 역할: 기도 제목 데이터 모델.
-///       Hive 어댑터를 통해 로컬 저장소에 직렬화/역직렬화된다.
-/// 주요 클래스: PrayerTopic, PrayerTopicAdapter
-/// 연관 파일: lib/services/data_service.dart (Hive Box 관리)
+// prayer_topic.dart
+//
+// 역할: 기도 제목 데이터 모델.
+//       Hive 어댑터를 통해 로컬 저장소에 직렬화/역직렬화된다.
+// 주요 클래스: PrayerTopic, PrayerTopicAdapter
+// 연관 파일: lib/services/data_service.dart (Hive Box 관리)
 import 'package:hive/hive.dart';
 
 /// PrayerTopic

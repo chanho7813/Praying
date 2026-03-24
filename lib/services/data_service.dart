@@ -1,9 +1,9 @@
-/// data_service.dart
-///
-/// 역할: Hive 기반 로컬 데이터 영속화 서비스.
-///       기도 제목 CRUD, 설정(테마/언어) 저장·조회를 담당한다.
-/// 주요 클래스: DataService
-/// 연관 파일: lib/models/prayer_topic.dart, lib/main.dart
+// data_service.dart
+//
+// 역할: Hive 기반 로컬 데이터 영속화 서비스.
+//       기도 제목 CRUD, 설정(테마/언어) 저장·조회를 담당한다.
+// 주요 클래스: DataService
+// 연관 파일: lib/models/prayer_topic.dart, lib/main.dart
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:uuid/uuid.dart';
 import '../models/prayer_topic.dart';

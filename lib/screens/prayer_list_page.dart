@@ -1,10 +1,10 @@
-/// prayer_list_page.dart
-///
-/// 역할: 기도 제목 목록을 표시하는 메인 페이지.
-///       전체/진행 중/응답됨 필터, 기도 제목 추가/편집/삭제/상태 변경을 지원한다.
-/// 주요 클래스: PrayerListPage, _PrayerListPageState
-/// 연관 파일: lib/services/data_service.dart, lib/models/prayer_topic.dart,
-///            lib/screens/add_prayer_page.dart
+// prayer_list_page.dart
+//
+// 역할: 기도 제목 목록을 표시하는 메인 페이지.
+//       전체/진행 중/응답됨 필터, 기도 제목 추가/편집/삭제/상태 변경을 지원한다.
+// 주요 클래스: PrayerListPage, _PrayerListPageState
+// 연관 파일: lib/services/data_service.dart, lib/models/prayer_topic.dart,
+//            lib/screens/add_prayer_page.dart
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models/prayer_topic.dart';
@@ -23,7 +23,7 @@ class PrayerListPage extends StatefulWidget {
   /// 카테고리: 'praise', 'thanks', 'intercession', 'confession', 'petition'
   final String category;
 
-  const PrayerListPage({Key? key, required this.category}) : super(key: key);
+  const PrayerListPage({super.key, required this.category});
 
   @override
   State<PrayerListPage> createState() => _PrayerListPageState();

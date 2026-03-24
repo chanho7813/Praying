@@ -1,9 +1,9 @@
-/// bible_service.dart
-///
-/// 역할: KRV(개역한글)·NIV(영어표준) 성경 JSON 데이터를 로드하고,
-///       책/장/절 기준으로 구절 텍스트를 조회하는 서비스.
-/// 주요 클래스: BibleService
-/// 연관 파일: assets/bible_krv.json, assets/bible_niv.json
+// bible_service.dart
+//
+// 역할: KRV(개역한글)·NIV(영어표준) 성경 JSON 데이터를 로드하고,
+//       책/장/절 기준으로 구절 텍스트를 조회하는 서비스.
+// 주요 클래스: BibleService
+// 연관 파일: assets/bible_krv.json, assets/bible_niv.json
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 

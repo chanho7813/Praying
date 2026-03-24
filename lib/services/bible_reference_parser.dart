@@ -1,10 +1,10 @@
-/// bible_reference_parser.dart
-///
-/// 역할: 자유 텍스트에서 성경 구절 참조를 감지하고 파싱한다.
-///       정식 이름(요한복음)과 축약 이름(요) 모두 지원하며,
-///       범위(3:5-6), 쉼표(4:6,7), 상/하 표기를 처리한다.
-/// 주요 클래스: BibleReference, BibleReferenceParser
-/// 연관 파일: lib/data/bible_book_names.dart
+// bible_reference_parser.dart
+//
+// 역할: 자유 텍스트에서 성경 구절 참조를 감지하고 파싱한다.
+//       정식 이름(요한복음)과 축약 이름(요) 모두 지원하며,
+//       범위(3:5-6), 쉼표(4:6,7), 상/하 표기를 처리한다.
+// 주요 클래스: BibleReference, BibleReferenceParser
+// 연관 파일: lib/data/bible_book_names.dart
 import '../data/bible_book_names.dart';
 
 /// BibleReference — 감지된 성경 참조 하나를 나타내는 데이터 클래스

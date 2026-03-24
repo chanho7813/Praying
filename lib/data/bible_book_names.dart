@@ -1,8 +1,8 @@
-/// bible_book_names.dart
-///
-/// 역할: 한국어 성경 책 이름의 축약형을 정식 이름으로 변환하는 매핑 테이블.
-///       BibleReferenceParser에서 자유 텍스트 내 축약 참조를 감지할 때 사용한다.
-/// 연관 파일: lib/services/bible_reference_parser.dart
+// bible_book_names.dart
+//
+// 역할: 한국어 성경 책 이름의 축약형을 정식 이름으로 변환하는 매핑 테이블.
+//       BibleReferenceParser에서 자유 텍스트 내 축약 참조를 감지할 때 사용한다.
+// 연관 파일: lib/services/bible_reference_parser.dart
 
 /// BibleBookNames
 ///

@@ -1,8 +1,8 @@
-/// bible_verse_chips.dart
-///
-/// 역할: 기도 목록 카드에서 감지된 성경 참조를 작은 칩으로 표시한다.
-/// 주요 클래스: BibleVerseChips
-/// 연관 파일: lib/services/bible_reference_parser.dart
+// bible_verse_chips.dart
+//
+// 역할: 기도 목록 카드에서 감지된 성경 참조를 작은 칩으로 표시한다.
+// 주요 클래스: BibleVerseChips
+// 연관 파일: lib/services/bible_reference_parser.dart
 import 'package:flutter/material.dart';
 import '../services/bible_reference_parser.dart';
 
@@ -12,7 +12,7 @@ import '../services/bible_reference_parser.dart';
 class BibleVerseChips extends StatelessWidget {
   final List<BibleReference> references;
 
-  const BibleVerseChips({Key? key, required this.references}) : super(key: key);
+  const BibleVerseChips({super.key, required this.references});
 
   @override
   Widget build(BuildContext context) {

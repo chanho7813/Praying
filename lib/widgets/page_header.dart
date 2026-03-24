@@ -1,9 +1,9 @@
-/// page_header.dart
-///
-/// 역할: 앱 내 각 탭 페이지 상단에 공통으로 사용되는 헤더 위젯.
-///       좌측에 큰 제목과 부제목, 우측에 아이콘 컨테이너를 배치한다.
-/// 주요 클래스: PageHeader (StatelessWidget)
-/// 연관 파일: lib/themes/ui_colors.dart
+// page_header.dart
+//
+// 역할: 앱 내 각 탭 페이지 상단에 공통으로 사용되는 헤더 위젯.
+//       좌측에 큰 제목과 부제목, 우측에 아이콘 컨테이너를 배치한다.
+// 주요 클래스: PageHeader (StatelessWidget)
+// 연관 파일: lib/themes/ui_colors.dart
 import 'package:flutter/material.dart';
 import '../themes/ui_colors.dart';
 
@@ -27,13 +27,13 @@ class PageHeader extends StatelessWidget {
   final double bottomPadding;
 
   const PageHeader({
-    Key? key,
+    super.key,
     required this.title,
     required this.subtitle,
     required this.icon,
     this.titleColor,
     this.bottomPadding = 28,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

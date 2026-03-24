@@ -1,8 +1,8 @@
-/// splash_screen.dart
-///
-/// 역할: 앱 시작 시 2초간 로고를 표시한 뒤 MainPage로 전환하는 스플래시 화면
-/// 주요 클래스: SplashScreen (StatefulWidget)
-/// 연관 파일: lib/main.dart (MainPage 정의 및 초기 라우트 설정)
+// splash_screen.dart
+//
+// 역할: 앱 시작 시 2초간 로고를 표시한 뒤 MainPage로 전환하는 스플래시 화면
+// 주요 클래스: SplashScreen (StatefulWidget)
+// 연관 파일: lib/main.dart (MainPage 정의 및 초기 라우트 설정)
 import 'package:flutter/material.dart';
 import '../main.dart';
 
@@ -11,7 +11,7 @@ import '../main.dart';
 /// 역할: 앱 초기 로딩 화면. Praying 로고 텍스트를 중앙에 표시하고
 ///       2초 후 MainPage로 pushReplacement 전환한다.
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();

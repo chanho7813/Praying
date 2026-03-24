@@ -1,9 +1,9 @@
-/// ui_colors.dart
-///
-/// 역할: 앱 전체 UI 요소의 색상을 테마에 따라 중앙 집중식으로 관리하는 시스템.
-///       UIColors 클래스는 AppColorTheme 인스턴스를 받아 각 UI 역할별 색상을 게터로 제공한다.
-/// 주요 클래스: UIColors, UIColorsExtension
-/// 연관 파일: lib/themes/color_themes.dart, lib/main.dart
+// ui_colors.dart
+//
+// 역할: 앱 전체 UI 요소의 색상을 테마에 따라 중앙 집중식으로 관리하는 시스템.
+//       UIColors 클래스는 AppColorTheme 인스턴스를 받아 각 UI 역할별 색상을 게터로 제공한다.
+// 주요 클래스: UIColors, UIColorsExtension
+// 연관 파일: lib/themes/color_themes.dart, lib/main.dart
 import 'package:flutter/material.dart';
 import 'color_themes.dart';
 import '../main.dart';

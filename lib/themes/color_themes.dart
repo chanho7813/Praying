@@ -1,10 +1,10 @@
-/// color_themes.dart
-///
-/// 역할: 앱 전체 색상 테마를 정의하고 관리한다.
-///       AppColorTheme은 단일 테마의 색상 팔레트와 ThemeData 생성 로직을 담고,
-///       AppColorThemes는 사전 정의된 6개 테마 상수와 조회 유틸리티를 제공한다.
-/// 주요 클래스: AppColorTheme, AppColorThemes
-/// 연관 파일: lib/themes/ui_colors.dart
+// color_themes.dart
+//
+// 역할: 앱 전체 색상 테마를 정의하고 관리한다.
+//       AppColorTheme은 단일 테마의 색상 팔레트와 ThemeData 생성 로직을 담고,
+//       AppColorThemes는 사전 정의된 6개 테마 상수와 조회 유틸리티를 제공한다.
+// 주요 클래스: AppColorTheme, AppColorThemes
+// 연관 파일: lib/themes/ui_colors.dart
 import 'package:flutter/material.dart';
 import 'ui_colors.dart';
 
