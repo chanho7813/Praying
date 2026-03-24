@@ -52,12 +52,12 @@ class S {
 
   static String categorySubtitle(String category) {
     switch (category) {
-      case 'praise':       return _en ? 'Lift your praises to God'              : '하나님께 찬양을 올려드리세요';
-      case 'thanks':       return _en ? 'Give thanks in all circumstances'      : '범사에 감사하세요';
-      case 'intercession': return _en ? 'Pray for others with love'             : '사랑으로 다른 사람을 위해 기도하세요';
-      case 'confession':   return _en ? 'Come before God with a humble heart'   : '겸손한 마음으로 하나님 앞에 나아가세요';
-      case 'petition':     return _en ? 'Bring your requests before God'        : '기도 제목을 하나님께 올려드리세요';
-      default:             return _en ? 'Bring your requests before God'        : '기도 제목을 하나님께 올려드리세요';
+      case 'praise':       return _en ? 'Let everything that has breath praise the LORD. (Ps 150:6)'                                                                                : '호흡이 있는 자마다 여호와를 찬양할지어다 (시편 150:6)';
+      case 'thanks':       return _en ? 'Give thanks in all circumstances, for this is God\'s will for you in Christ Jesus. (1 Thess 5:18)'                                         : '범사에 감사하라 이는 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라 (살전 5:18)';
+      case 'intercession': return _en ? 'I urge, then, first of all, that requests, prayers, intercession and thanksgiving be made for everyone. (1 Tim 2:1)'                       : '그러므로 내가 첫째로 권하노니 모든 사람을 위하여 간구와 기도와 도고와 감사를 하되 (딤전 2:1)';
+      case 'confession':   return _en ? 'If we confess our sins, he is faithful and just and will forgive us our sins and purify us from all unrighteousness. (1 John 1:9)'          : '만일 우리가 우리 죄를 자백하면 저는 미쁘시고 의로우사 우리 죄를 사하시며 모든 불의에서 우리를 깨끗케 하실 것이요 (요일 1:9)';
+      case 'petition':     return _en ? 'Do not be anxious about anything, but in everything, by prayer and petition, with thanksgiving, present your requests to God. (Phil 4:6)'   : '아무것도 염려하지 말고 오직 모든 일에 기도와 간구로 너희 구할 것을 감사함으로 하나님께 아뢰라 (빌 4:6)';
+      default:             return _en ? 'Bring your requests before God'                                                                                                             : '기도 제목을 하나님께 올려드리세요';
     }
   }
   static String prayerCount(int n)     => _en ? '$n prayer${n == 1 ? '' : 's'}'     : '기도 $n개';
