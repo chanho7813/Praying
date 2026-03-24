@@ -426,7 +426,7 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                     controller: _contentController,
                     focusNode: _contentFocus,
                     maxLines: null,
-                    minLines: 12,
+                    minLines: 3,
                     style: TextStyle(
                       fontSize: 16,
                       height: 1.7,
