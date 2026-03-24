@@ -436,10 +436,11 @@ class _PrayerListPageState extends State<PrayerListPage> {
                                 child: Container(
                                   width: double.infinity,
                                   decoration: BoxDecoration(
-                                    color: primaryColor.withValues(alpha: 0.04),
-                                    borderRadius: BorderRadius.circular(12),
+                                    color: uiColors.cardBackground,
+                                    borderRadius: BorderRadius.circular(16),
+                                    boxShadow: uiColors.cardShadows,
                                   ),
-                                  padding: const EdgeInsets.all(12),
+                                  padding: const EdgeInsets.all(16),
                                   child: BibleVerseCard(
                                     reference: ref,
                                     bibleService: bibleService,
