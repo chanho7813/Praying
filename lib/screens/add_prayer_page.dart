@@ -393,11 +393,11 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                   Divider(color: uiColors.cardBorder, height: 1),
                   const SizedBox(height: 16),
 
-                  // [제목 입력 — 크게]
+                  // [제목 입력]
                   TextField(
                     controller: _titleController,
                     style: TextStyle(
-                      fontSize: 26,
+                      fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: uiColors.cardBodyText,
                       height: 1.3,
@@ -407,7 +407,7 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                       hintStyle: TextStyle(
                         color: uiColors.disabledText,
                         fontWeight: FontWeight.w700,
-                        fontSize: 26,
+                        fontSize: 16,
                       ),
                       border: InputBorder.none,
                       isDense: true,
@@ -428,7 +428,7 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                     maxLines: null,
                     minLines: 1,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 26,
                       height: 1.7,
                       color: uiColors.cardBodyText,
                     ),
