@@ -360,32 +360,35 @@ class _PrayerListPageState extends State<PrayerListPage> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // [응답 상태 아이콘]
-                  Container(
-                    margin: const EdgeInsets.only(top: 2, right: 12),
-                    child: Icon(
-                      prayer.isAnswered
-                          ? Icons.check_circle_rounded
-                          : Icons.radio_button_unchecked,
-                      color: prayer.isAnswered ? Colors.green : uiColors.disabledText,
-                      size: 22,
-                    ),
-                  ),
-                  // [제목 + 날짜]
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          prayer.title,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: uiColors.cardTitle,
-                            decoration: prayer.isAnswered
-                                ? TextDecoration.lineThrough
-                                : null,
-                          ),
+                        // [제목 + 응답 상태 아이콘 인라인]
+                        Row(
+                          children: [
+                            Icon(
+                              prayer.isAnswered
+                                  ? Icons.check_circle_rounded
+                                  : Icons.radio_button_unchecked,
+                              color: prayer.isAnswered ? Colors.green : uiColors.disabledText,
+                              size: 18,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                prayer.title,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: uiColors.cardTitle,
+                                  decoration: prayer.isAnswered
+                                      ? TextDecoration.lineThrough
+                                      : null,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         if (prayer.content.isNotEmpty) ...[
                           const SizedBox(height: 4),
