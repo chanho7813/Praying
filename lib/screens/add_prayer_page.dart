@@ -417,7 +417,9 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                     onSubmitted: (_) => _contentFocus.requestFocus(),
                   ),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
+                  Divider(color: uiColors.cardBorder, height: 1),
+                  const SizedBox(height: 16),
 
                   // [내용 입력 — 자유롭게]
                   TextField(
