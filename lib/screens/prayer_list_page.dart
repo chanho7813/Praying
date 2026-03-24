@@ -453,41 +453,47 @@ class _PrayerListPageState extends State<PrayerListPage> {
                     ),
                   ),
                   // [팝업 메뉴]
-                  PopupMenuButton<String>(
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                    icon: Icon(Icons.more_vert, color: uiColors.listTileTrailingIcon, size: 20),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    onSelected: (value) {
-                      if (value == 'toggle') _toggleAnswered(prayer);
-                      if (value == 'delete') _deletePrayer(prayer);
-                    },
-                    itemBuilder: (context) => [
-                      PopupMenuItem(
-                        value: 'toggle',
-                        child: Row(
-                          children: [
-                            Icon(
-                              prayer.isAnswered ? Icons.refresh : Icons.check_circle_outline,
-                              size: 20,
-                              color: primaryColor,
+                  GestureDetector(
+                    onTapDown: (details) {
+                      final position = details.globalPosition;
+                      showMenu<String>(
+                        context: context,
+                        position: RelativeRect.fromLTRB(
+                          position.dx, position.dy, position.dx, position.dy,
+                        ),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        items: [
+                          PopupMenuItem(
+                            value: 'toggle',
+                            child: Row(
+                              children: [
+                                Icon(
+                                  prayer.isAnswered ? Icons.refresh : Icons.check_circle_outline,
+                                  size: 20,
+                                  color: primaryColor,
+                                ),
+                                const SizedBox(width: 8),
+                                Text(prayer.isAnswered ? S.markActive : S.markAnswered),
+                              ],
                             ),
-                            const SizedBox(width: 8),
-                            Text(prayer.isAnswered ? S.markActive : S.markAnswered),
-                          ],
-                        ),
-                      ),
-                      PopupMenuItem(
-                        value: 'delete',
-                        child: Row(
-                          children: [
-                            const Icon(Icons.delete_outline, size: 20, color: Colors.red),
-                            const SizedBox(width: 8),
-                            Text(S.delete, style: const TextStyle(color: Colors.red)),
-                          ],
-                        ),
-                      ),
-                    ],
+                          ),
+                          PopupMenuItem(
+                            value: 'delete',
+                            child: Row(
+                              children: [
+                                const Icon(Icons.delete_outline, size: 20, color: Colors.red),
+                                const SizedBox(width: 8),
+                                Text(S.delete, style: const TextStyle(color: Colors.red)),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ).then((value) {
+                        if (value == 'toggle') _toggleAnswered(prayer);
+                        if (value == 'delete') _deletePrayer(prayer);
+                      });
+                    },
+                    child: Icon(Icons.more_vert, color: uiColors.listTileTrailingIcon, size: 20),
                   ),
                 ],
               ),
