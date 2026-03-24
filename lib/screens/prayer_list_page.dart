@@ -382,9 +382,7 @@ class _PrayerListPageState extends State<PrayerListPage> {
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: uiColors.cardTitle,
-                                  decoration: prayer.isAnswered
-                                      ? TextDecoration.lineThrough
-                                      : null,
+                                  decoration: TextDecoration.none,
                                 ),
                               ),
                             ),
