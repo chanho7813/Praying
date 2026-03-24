@@ -32,6 +32,7 @@ class AddPrayerPage extends StatefulWidget {
 class _AddPrayerPageState extends State<AddPrayerPage> {
   late final TextEditingController _titleController;
   late final TextEditingController _contentController;
+  late final FocusNode _contentFocus;
   bool get _isEditing => widget.prayer != null;
 
   // 성경 참조 감지
@@ -43,8 +44,8 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
     super.initState();
     _titleController = TextEditingController(text: widget.prayer?.title ?? '');
     _contentController = TextEditingController(text: widget.prayer?.content ?? '');
+    _contentFocus = FocusNode();
     _contentController.addListener(_onContentChanged);
-    // 초기 내용에서 참조 감지
     _detectReferences(_contentController.text);
   }
 
@@ -66,12 +67,10 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
     _contentController.removeListener(_onContentChanged);
     _titleController.dispose();
     _contentController.dispose();
+    _contentFocus.dispose();
     super.dispose();
   }
 
-  /// _save
-  ///
-  /// 역할: 입력값을 검증한 후 기도 제목을 저장(추가 또는 수정)하고 이전 화면으로 돌아간다.
   Future<void> _save() async {
     final title = _titleController.text.trim();
     if (title.isEmpty) {
@@ -84,14 +83,12 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
     final content = _contentController.text.trim();
 
     if (_isEditing) {
-      // [편집 모드]: 기존 기도 제목 업데이트
       final updated = widget.prayer!.copyWith(
         title: title,
         content: content,
       );
       await dataService.updatePrayer(updated);
     } else {
-      // [추가 모드]: 새 기도 제목 생성
       await dataService.addPrayer(category: widget.category, title: title, content: content);
     }
 
@@ -106,115 +103,144 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
   Widget build(BuildContext context) {
     final uiColors = context.uiColors;
     final primaryColor = Theme.of(context).colorScheme.primary;
+    final topPadding = MediaQuery.of(context).padding.top;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        title: Text(_isEditing ? S.editPrayer : S.addPrayer),
-        actions: [
-          // [저장 버튼]
-          TextButton(
-            onPressed: _save,
-            child: Text(
-              S.save,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: primaryColor,
+      body: Column(
+        children: [
+          // [상단 바: X 닫기 + 저장]
+          Padding(
+            padding: EdgeInsets.only(top: topPadding + 8, left: 8, right: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                IconButton(
+                  icon: Icon(Icons.close, color: uiColors.cardBodyText),
+                  onPressed: () => Navigator.pop(context),
+                ),
+                TextButton(
+                  onPressed: _save,
+                  style: TextButton.styleFrom(
+                    backgroundColor: primaryColor,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                  child: Text(
+                    S.save,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // [입력 영역]
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // [제목 입력 — 크게]
+                  TextField(
+                    controller: _titleController,
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
+                      color: uiColors.cardBodyText,
+                      height: 1.3,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: S.prayerTitleHint,
+                      hintStyle: TextStyle(
+                        color: uiColors.disabledText,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 26,
+                      ),
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) => _contentFocus.requestFocus(),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // [내용 입력 — 자유롭게]
+                  TextField(
+                    controller: _contentController,
+                    focusNode: _contentFocus,
+                    maxLines: null,
+                    minLines: 12,
+                    style: TextStyle(
+                      fontSize: 16,
+                      height: 1.7,
+                      color: uiColors.cardBodyText,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: S.prayerContentHint,
+                      hintStyle: TextStyle(
+                        color: uiColors.disabledText,
+                        height: 1.7,
+                      ),
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                  ),
+
+                  // [감지된 성경 말씀]
+                  if (_detectedRefs.isNotEmpty) ...[
+                    const SizedBox(height: 32),
+                    Divider(color: uiColors.cardBorder, height: 1),
+                    const SizedBox(height: 20),
+                    Row(
+                      children: [
+                        Icon(Icons.menu_book_rounded,
+                            size: 15, color: primaryColor.withValues(alpha: 0.6)),
+                        const SizedBox(width: 6),
+                        Text(
+                          S.bibleVerses,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: primaryColor.withValues(alpha: 0.7),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    ...List.generate(_detectedRefs.length, (i) {
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: i < _detectedRefs.length - 1 ? 8 : 0),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: uiColors.cardBackground,
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: uiColors.cardShadows,
+                          ),
+                          padding: const EdgeInsets.all(16),
+                          child: BibleVerseCard(
+                            reference: _detectedRefs[i],
+                            bibleService: bibleService,
+                          ),
+                        ),
+                      );
+                    }),
+                  ],
+                ],
               ),
             ),
           ),
         ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // [제목 입력 필드]
-            Container(
-              decoration: BoxDecoration(
-                color: uiColors.cardBackground,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: uiColors.cardShadows,
-              ),
-              child: TextField(
-                controller: _titleController,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: uiColors.cardBodyText,
-                ),
-                decoration: InputDecoration(
-                  hintText: S.prayerTitleHint,
-                  hintStyle: TextStyle(color: uiColors.disabledText),
-                  contentPadding: const EdgeInsets.all(16),
-                  border: InputBorder.none,
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // [내용 입력 필드]
-            Container(
-              decoration: BoxDecoration(
-                color: uiColors.cardBackground,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: uiColors.cardShadows,
-              ),
-              child: TextField(
-                controller: _contentController,
-                maxLines: 8,
-                style: TextStyle(
-                  fontSize: 15,
-                  color: uiColors.cardBodyText,
-                ),
-                decoration: InputDecoration(
-                  hintText: S.prayerContentHint,
-                  hintStyle: TextStyle(color: uiColors.disabledText),
-                  contentPadding: const EdgeInsets.all(16),
-                  border: InputBorder.none,
-                ),
-              ),
-            ),
-
-            // [감지된 성경 말씀]
-            if (_detectedRefs.isNotEmpty) ...[
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Icon(Icons.menu_book_rounded,
-                      size: 16, color: primaryColor.withValues(alpha: 0.7)),
-                  const SizedBox(width: 6),
-                  Text(
-                    S.bibleVerses,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: primaryColor,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: uiColors.cardBackground,
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: uiColors.cardShadows,
-                ),
-                child: Column(
-                  children: _detectedRefs
-                      .map((ref) => BibleVerseCard(
-                            reference: ref,
-                            bibleService: bibleService,
-                          ))
-                      .toList(),
-                ),
-              ),
-            ],
-          ],
-        ),
       ),
     );
   }
