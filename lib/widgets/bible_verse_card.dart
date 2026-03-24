@@ -16,11 +16,13 @@ import '../l10n/app_strings.dart';
 class BibleVerseCard extends StatefulWidget {
   final BibleReference reference;
   final BibleService bibleService;
+  final int? maxLines;
 
   const BibleVerseCard({
     super.key,
     required this.reference,
     required this.bibleService,
+    this.maxLines,
   });
 
   @override
@@ -143,6 +145,8 @@ class _BibleVerseCardState extends State<BibleVerseCard> {
                   // [말씀 본문]
                   Text(
                     verseText ?? S.verseNotFound,
+                    maxLines: widget.maxLines,
+                    overflow: widget.maxLines != null ? TextOverflow.ellipsis : null,
                     style: TextStyle(
                       fontSize: 13,
                       height: 1.6,

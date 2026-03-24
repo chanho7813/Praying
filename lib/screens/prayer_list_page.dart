@@ -444,6 +444,7 @@ class _PrayerListPageState extends State<PrayerListPage> {
                                   child: BibleVerseCard(
                                     reference: ref,
                                     bibleService: bibleService,
+                                    maxLines: 3,
                                   ),
                                 ),
                               )).toList(),
