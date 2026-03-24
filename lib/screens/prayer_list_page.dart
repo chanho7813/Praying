@@ -454,6 +454,8 @@ class _PrayerListPageState extends State<PrayerListPage> {
                   ),
                   // [팝업 메뉴]
                   PopupMenuButton<String>(
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
                     icon: Icon(Icons.more_vert, color: uiColors.listTileTrailingIcon, size: 20),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     onSelected: (value) {
