@@ -324,32 +324,7 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // [제목 입력 — 크게]
-                  TextField(
-                    controller: _titleController,
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w700,
-                      color: uiColors.cardBodyText,
-                      height: 1.3,
-                    ),
-                    decoration: InputDecoration(
-                      hintText: S.prayerTitleHint,
-                      hintStyle: TextStyle(
-                        color: uiColors.disabledText,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 26,
-                      ),
-                      border: InputBorder.none,
-                      isDense: true,
-                      contentPadding: EdgeInsets.zero,
-                    ),
-                    textInputAction: TextInputAction.next,
-                    onSubmitted: (_) => _contentFocus.requestFocus(),
-                  ),
-
                   // [태그 섹션]
-                  const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -412,6 +387,32 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                         ),
                       ),
                     ],
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // [제목 입력 — 크게]
+                  TextField(
+                    controller: _titleController,
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w700,
+                      color: uiColors.cardBodyText,
+                      height: 1.3,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: S.prayerTitleHint,
+                      hintStyle: TextStyle(
+                        color: uiColors.disabledText,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 26,
+                      ),
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                    textInputAction: TextInputAction.next,
+                    onSubmitted: (_) => _contentFocus.requestFocus(),
                   ),
 
                   const SizedBox(height: 20),
