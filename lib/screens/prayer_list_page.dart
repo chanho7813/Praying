@@ -32,6 +32,8 @@ class PrayerListPage extends StatefulWidget {
 class _PrayerListPageState extends State<PrayerListPage> {
   // 현재 선택된 필터: 'all', 'active', 'answered'
   String _filter = 'all';
+  // 현재 선택된 태그 필터 (null이면 전체)
+  String? _tagFilter;
 
   /// 중보/간구만 진행 중/응답됨 필터를 표시한다
   bool get _hasStatusFilter =>
@@ -55,14 +57,21 @@ class _PrayerListPageState extends State<PrayerListPage> {
   ///
   /// 역할: 현재 필터에 따라 기도 제목 목록을 반환한다.
   List<PrayerTopic> _getFilteredPrayers() {
+    List<PrayerTopic> prayers;
     switch (_filter) {
       case 'active':
-        return dataService.getActivePrayersByCategory(widget.category);
+        prayers = dataService.getActivePrayersByCategory(widget.category);
+        break;
       case 'answered':
-        return dataService.getAnsweredPrayersByCategory(widget.category);
+        prayers = dataService.getAnsweredPrayersByCategory(widget.category);
+        break;
       default:
-        return dataService.getPrayersByCategory(widget.category);
+        prayers = dataService.getPrayersByCategory(widget.category);
     }
+    if (_tagFilter != null) {
+      prayers = prayers.where((p) => p.tags.contains(_tagFilter)).toList();
+    }
+    return prayers;
   }
 
   /// _navigateToAdd
@@ -168,6 +177,28 @@ class _PrayerListPageState extends State<PrayerListPage> {
               ),
             const SizedBox(height: 8),
 
+            // [태그 필터 칩]
+            Builder(builder: (_) {
+              final allTags = dataService.getAllTags(widget.category);
+              if (allTags.isEmpty) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _buildTagFilterChip(null, S.allPrayers, uiColors, primaryColor),
+                      const SizedBox(width: 8),
+                      ...allTags.map((tag) => Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: _buildTagFilterChip(tag, tag, uiColors, primaryColor),
+                      )),
+                    ],
+                  ),
+                ),
+              );
+            }),
+
             // [카운트 표시]
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
@@ -218,6 +249,40 @@ class _PrayerListPageState extends State<PrayerListPage> {
             fontSize: 13,
             fontWeight: FontWeight.w600,
             color: isSelected ? Colors.white : uiColors.chipText,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// _buildTagFilterChip
+  Widget _buildTagFilterChip(
+    String? tag,
+    String label,
+    UIColors uiColors,
+    Color primaryColor,
+  ) {
+    final isSelected = _tagFilter == tag;
+    return GestureDetector(
+      onTap: () => setState(() => _tagFilter = tag),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? primaryColor.withValues(alpha: 0.15)
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: isSelected ? primaryColor : uiColors.cardBorder,
+            width: 1.5,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: isSelected ? primaryColor : uiColors.chipText,
           ),
         ),
       ),
@@ -341,12 +406,38 @@ class _PrayerListPageState extends State<PrayerListPage> {
                             return BibleVerseChips(references: refs);
                           }),
                         const SizedBox(height: 8),
-                        Text(
-                          _formatDate(prayer.createdAt),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: uiColors.sectionCount,
-                          ),
+                        Row(
+                          children: [
+                            Text(
+                              _formatDate(prayer.createdAt),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: uiColors.sectionCount,
+                              ),
+                            ),
+                            if (prayer.tags.isNotEmpty) ...[
+                              const SizedBox(width: 8),
+                              ...prayer.tags.map((tag) => Padding(
+                                padding: const EdgeInsets.only(right: 4),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: primaryColor.withValues(alpha: 0.08),
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Text(
+                                    tag,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: primaryColor.withValues(alpha: 0.7),
+                                    ),
+                                  ),
+                                ),
+                              )),
+                            ],
+                          ],
                         ),
                       ],
                     ),

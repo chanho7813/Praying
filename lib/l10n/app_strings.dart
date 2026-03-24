@@ -78,6 +78,12 @@ class S {
   static String get deleteConfirm    => _en ? 'Delete this prayer?'             : '이 기도 제목을 삭제하시겠습니까?';
   static String get deleteConfirmBody=> _en ? 'This action cannot be undone.'   : '이 작업은 되돌릴 수 없습니다.';
 
+  // ── 태그 ────────────────────────────────────────────────────────
+  static String get tags       => _en ? 'Tags'         : '태그';
+  static String get addTag     => _en ? 'Add Tag'      : '태그 추가';
+  static String get newTag     => _en ? 'New tag'      : '새 태그';
+  static String get tagHint    => _en ? 'Enter tag...' : '태그 입력...';
+
   // ── 성경 말씀 참조 ──────────────────────────────────────────────
   static String get bibleVerses    => _en ? 'Bible Verses'            : '성경 말씀';
   static String get verseNotFound  => _en ? 'Verse not found'         : '구절을 찾을 수 없습니다';

@@ -68,6 +68,7 @@ class DataService {
     required String category,
     required String title,
     String content = '',
+    List<String> tags = const [],
   }) async {
     final prayer = PrayerTopic(
       id: _uuid.v4(),
@@ -75,6 +76,7 @@ class DataService {
       title: title,
       content: content,
       createdAt: DateTime.now(),
+      tags: tags,
     );
     await _prayersBox.put(prayer.id, prayer);
     return prayer;
@@ -107,6 +109,27 @@ class DataService {
     );
     await _prayersBox.put(id, updated);
     return updated;
+  }
+
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // 태그
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  /// getAllTags — 해당 카테고리에서 사용된 모든 고유 태그 반환
+  List<String> getAllTags(String category) {
+    final tags = <String>{};
+    for (final p in getPrayersByCategory(category)) {
+      tags.addAll(p.tags);
+    }
+    final sorted = tags.toList()..sort();
+    return sorted;
+  }
+
+  /// getPrayersByTag — 특정 카테고리에서 특정 태그가 있는 기도 목록
+  List<PrayerTopic> getPrayersByTag(String category, String tag) {
+    return getPrayersByCategory(category)
+        .where((p) => p.tags.contains(tag))
+        .toList();
   }
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

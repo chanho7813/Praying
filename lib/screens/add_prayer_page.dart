@@ -39,12 +39,16 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
   List<BibleReference> _detectedRefs = [];
   Timer? _debounceTimer;
 
+  // 태그
+  late List<String> _selectedTags;
+
   @override
   void initState() {
     super.initState();
     _titleController = TextEditingController(text: widget.prayer?.title ?? '');
     _contentController = TextEditingController(text: widget.prayer?.content ?? '');
     _contentFocus = FocusNode();
+    _selectedTags = List.from(widget.prayer?.tags ?? []);
     _contentController.addListener(_onContentChanged);
     _detectReferences(_contentController.text);
   }
@@ -86,10 +90,16 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
       final updated = widget.prayer!.copyWith(
         title: title,
         content: content,
+        tags: _selectedTags,
       );
       await dataService.updatePrayer(updated);
     } else {
-      await dataService.addPrayer(category: widget.category, title: title, content: content);
+      await dataService.addPrayer(
+        category: widget.category,
+        title: title,
+        content: content,
+        tags: _selectedTags,
+      );
     }
 
     if (!mounted) return;
@@ -97,6 +107,172 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
       SnackBar(content: Text(S.prayerSaved)),
     );
     Navigator.pop(context, true);
+  }
+
+  void _showTagSheet() {
+    final existingTags = dataService.getAllTags(widget.category);
+    final tagController = TextEditingController();
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            final uiColors = context.uiColors;
+            final primaryColor = Theme.of(context).colorScheme.primary;
+
+            void addNewTag() {
+              final tag = tagController.text.trim();
+              if (tag.isEmpty) return;
+              if (!_selectedTags.contains(tag)) {
+                setState(() => _selectedTags.add(tag));
+                setSheetState(() {});
+              }
+              tagController.clear();
+            }
+
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).viewInsets.bottom,
+              ),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // [핸들]
+                    Center(
+                      child: Container(
+                        width: 36,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[300],
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // [제목]
+                    Text(
+                      S.addTag,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: uiColors.cardBodyText,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // [새 태그 입력]
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: tagController,
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: uiColors.cardBodyText,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: S.tagHint,
+                              hintStyle: TextStyle(color: uiColors.disabledText),
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 12,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: BorderSide(color: uiColors.cardBorder),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: BorderSide(color: uiColors.cardBorder),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: BorderSide(color: primaryColor),
+                              ),
+                              isDense: true,
+                            ),
+                            onSubmitted: (_) => addNewTag(),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton(
+                          onPressed: addNewTag,
+                          icon: Icon(Icons.add_circle, color: primaryColor, size: 32),
+                        ),
+                      ],
+                    ),
+
+                    // [기존 태그 목록]
+                    if (existingTags.isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      Text(
+                        S.tags,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: uiColors.cardSubtitle,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: existingTags.map((tag) {
+                          final isSelected = _selectedTags.contains(tag);
+                          return GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                if (isSelected) {
+                                  _selectedTags.remove(tag);
+                                } else {
+                                  _selectedTags.add(tag);
+                                }
+                              });
+                              setSheetState(() {});
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? primaryColor
+                                    : uiColors.chipBackground,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                tag,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: isSelected
+                                      ? Colors.white
+                                      : uiColors.chipText,
+                                ),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ],
+
+                    const SizedBox(height: 16),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   @override
@@ -170,6 +346,72 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                     ),
                     textInputAction: TextInputAction.next,
                     onSubmitted: (_) => _contentFocus.requestFocus(),
+                  ),
+
+                  // [태그 섹션]
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      ..._selectedTags.map((tag) => Container(
+                        padding: const EdgeInsets.only(left: 12, right: 4, top: 6, bottom: 6),
+                        decoration: BoxDecoration(
+                          color: primaryColor.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              tag,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: primaryColor,
+                              ),
+                            ),
+                            const SizedBox(width: 2),
+                            GestureDetector(
+                              onTap: () => setState(() => _selectedTags.remove(tag)),
+                              child: Icon(
+                                Icons.close_rounded,
+                                size: 16,
+                                color: primaryColor.withValues(alpha: 0.5),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )),
+                      GestureDetector(
+                        onTap: _showTagSheet,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: uiColors.cardBorder,
+                              width: 1.5,
+                            ),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.add, size: 16, color: uiColors.disabledText),
+                              const SizedBox(width: 4),
+                              Text(
+                                S.addTag,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: uiColors.disabledText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
 
                   const SizedBox(height: 20),
