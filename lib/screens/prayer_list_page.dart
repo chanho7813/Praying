@@ -364,6 +364,30 @@ class _PrayerListPageState extends State<PrayerListPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // [태그]
+                        if (prayer.tags.isNotEmpty) ...[
+                          Wrap(
+                            spacing: 4,
+                            runSpacing: 4,
+                            children: prayer.tags.map((tag) => Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: primaryColor.withValues(alpha: 0.08),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                tag,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: primaryColor.withValues(alpha: 0.7),
+                                ),
+                              ),
+                            )).toList(),
+                          ),
+                          const SizedBox(height: 6),
+                        ],
                         // [제목 + 응답 상태 아이콘 인라인]
                         Row(
                           children: [
@@ -400,15 +424,22 @@ class _PrayerListPageState extends State<PrayerListPage> {
                             ),
                           ),
                         ],
-                        // [성경 참조 칩]
-                        if (prayer.content.isNotEmpty)
-                          Builder(builder: (_) {
-                            final refs = BibleReferenceParser.findAll(prayer.content);
-                            return BibleVerseChips(references: refs);
-                          }),
                         const SizedBox(height: 8),
+                        // [하단: 성경 참조 (왼쪽) + 날짜 (오른쪽)]
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
+                            // [성경 참조 칩 — 왼쪽]
+                            if (prayer.content.isNotEmpty)
+                              Expanded(
+                                child: Builder(builder: (_) {
+                                  final refs = BibleReferenceParser.findAll(prayer.content);
+                                  return BibleVerseChips(references: refs);
+                                }),
+                              )
+                            else
+                              const Spacer(),
+                            // [날짜 — 오른쪽]
                             Text(
                               _formatDate(prayer.createdAt),
                               style: TextStyle(
@@ -416,28 +447,6 @@ class _PrayerListPageState extends State<PrayerListPage> {
                                 color: uiColors.sectionCount,
                               ),
                             ),
-                            if (prayer.tags.isNotEmpty) ...[
-                              const SizedBox(width: 8),
-                              ...prayer.tags.map((tag) => Padding(
-                                padding: const EdgeInsets.only(right: 4),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: primaryColor.withValues(alpha: 0.08),
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text(
-                                    tag,
-                                    style: TextStyle(
-                                      fontSize: 11,
-                                      color: primaryColor.withValues(alpha: 0.7),
-                                    ),
-                                  ),
-                                ),
-                              )),
-                            ],
                           ],
                         ),
                       ],
