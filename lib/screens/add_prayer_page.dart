@@ -390,6 +390,8 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                   ),
 
                   const SizedBox(height: 16),
+                  Divider(color: uiColors.cardBorder, height: 1),
+                  const SizedBox(height: 16),
 
                   // [제목 입력 — 크게]
                   TextField(
