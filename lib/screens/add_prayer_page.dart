@@ -428,7 +428,7 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                     maxLines: null,
                     minLines: 1,
                     style: TextStyle(
-                      fontSize: 26,
+                      fontSize: 16,
                       height: 1.7,
                       color: uiColors.cardBodyText,
                     ),
@@ -449,22 +449,6 @@ class _AddPrayerPageState extends State<AddPrayerPage> {
                     const SizedBox(height: 32),
                     Divider(color: uiColors.cardBorder, height: 1),
                     const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        Icon(Icons.menu_book_rounded,
-                            size: 15, color: primaryColor.withValues(alpha: 0.6)),
-                        const SizedBox(width: 6),
-                        Text(
-                          S.bibleVerses,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: primaryColor.withValues(alpha: 0.7),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
                     ...List.generate(_detectedRefs.length, (i) {
                       return Padding(
                         padding: EdgeInsets.only(bottom: i < _detectedRefs.length - 1 ? 8 : 0),

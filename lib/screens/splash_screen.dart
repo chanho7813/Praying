@@ -4,11 +4,12 @@
 // 주요 클래스: SplashScreen (StatefulWidget)
 // 연관 파일: lib/main.dart (MainPage 정의 및 초기 라우트 설정)
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../main.dart';
 
 /// [SplashScreen]
 ///
-/// 역할: 앱 초기 로딩 화면. Praying 로고 텍스트를 중앙에 표시하고
+/// 역할: 앱 초기 로딩 화면. The Navigators 로고 SVG를 중앙에 표시하고
 ///       2초 후 MainPage로 pushReplacement 전환한다.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -38,28 +39,20 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.volunteer_activism_rounded,
-              size: 80,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Praying',
-              style: TextStyle(
-                fontSize: 32,
-                fontWeight: FontWeight.w900,
-                color: Theme.of(context).colorScheme.primary,
-                letterSpacing: -0.5,
-              ),
-            ),
-          ],
+        child: SvgPicture.asset(
+          'assets/images/The_Navigators.svg',
+          width: screenWidth * 0.6,
+          colorFilter: ColorFilter.mode(
+            Theme.of(context).brightness == Brightness.dark
+                ? Colors.white
+                : Colors.black,
+            BlendMode.srcIn,
+          ),
         ),
       ),
     );

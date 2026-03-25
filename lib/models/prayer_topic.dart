@@ -35,6 +35,9 @@ class PrayerTopic {
   /// 태그 목록 (예: ['엄마', '건강'])
   final List<String> tags;
 
+  /// 기도 횟수 (더블탭으로 증가)
+  final int prayedCount;
+
   const PrayerTopic({
     required this.id,
     required this.category,
@@ -44,6 +47,7 @@ class PrayerTopic {
     this.isAnswered = false,
     this.answeredAt,
     this.tags = const [],
+    this.prayedCount = 0,
   });
 
   /// copyWith
@@ -55,6 +59,7 @@ class PrayerTopic {
     bool? isAnswered,
     DateTime? answeredAt,
     List<String>? tags,
+    int? prayedCount,
   }) {
     return PrayerTopic(
       id: id,
@@ -65,6 +70,7 @@ class PrayerTopic {
       isAnswered: isAnswered ?? this.isAnswered,
       answeredAt: answeredAt ?? this.answeredAt,
       tags: tags ?? this.tags,
+      prayedCount: prayedCount ?? this.prayedCount,
     );
   }
 }
@@ -90,11 +96,13 @@ class PrayerTopicAdapter extends TypeAdapter<PrayerTopic> {
 
     // 태그 (기존 데이터 호환: 태그 필드가 없으면 빈 리스트)
     List<String> tags = [];
+    int prayedCount = 0;
     try {
       final tagCount = reader.readInt();
       tags = List.generate(tagCount, (_) => reader.readString());
+      prayedCount = reader.readInt();
     } catch (_) {
-      // 기존 데이터에는 태그 필드가 없음
+      // 기존 데이터에는 태그/기도횟수 필드가 없음
     }
 
     return PrayerTopic(
@@ -108,6 +116,7 @@ class PrayerTopicAdapter extends TypeAdapter<PrayerTopic> {
           ? DateTime.fromMillisecondsSinceEpoch(answeredAtMillis)
           : null,
       tags: tags,
+      prayedCount: prayedCount,
     );
   }
 
@@ -128,5 +137,7 @@ class PrayerTopicAdapter extends TypeAdapter<PrayerTopic> {
     for (final tag in obj.tags) {
       writer.writeString(tag);
     }
+    // 기도 횟수
+    writer.writeInt(obj.prayedCount);
   }
 }

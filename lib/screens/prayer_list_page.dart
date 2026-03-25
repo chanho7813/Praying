@@ -30,14 +30,11 @@ class PrayerListPage extends StatefulWidget {
 }
 
 class _PrayerListPageState extends State<PrayerListPage> {
-  // 현재 선택된 필터: 'all', 'active', 'answered'
-  String _filter = 'all';
   // 현재 선택된 태그 필터 (null이면 전체)
   String? _tagFilter;
-
-  /// 중보/간구만 진행 중/응답됨 필터를 표시한다
-  bool get _hasStatusFilter =>
-      widget.category == 'intercession' || widget.category == 'petition';
+  // 더블탭 감지용
+  DateTime? _lastTapTime;
+  String? _lastTapId;
 
   /// _categoryIcon
   ///
@@ -57,17 +54,7 @@ class _PrayerListPageState extends State<PrayerListPage> {
   ///
   /// 역할: 현재 필터에 따라 기도 제목 목록을 반환한다.
   List<PrayerTopic> _getFilteredPrayers() {
-    List<PrayerTopic> prayers;
-    switch (_filter) {
-      case 'active':
-        prayers = dataService.getActivePrayersByCategory(widget.category);
-        break;
-      case 'answered':
-        prayers = dataService.getAnsweredPrayersByCategory(widget.category);
-        break;
-      default:
-        prayers = dataService.getPrayersByCategory(widget.category);
-    }
+    var prayers = dataService.getPrayersByCategory(widget.category);
     if (_tagFilter != null) {
       prayers = prayers.where((p) => p.tags.contains(_tagFilter)).toList();
     }
@@ -94,14 +81,6 @@ class _PrayerListPageState extends State<PrayerListPage> {
       MaterialPageRoute(builder: (_) => AddPrayerPage(category: widget.category, prayer: prayer)),
     );
     if (result == true) setState(() {});
-  }
-
-  /// _toggleAnswered
-  ///
-  /// 역할: 기도 제목의 응답 상태를 토글하고 목록을 새로고침한다.
-  Future<void> _toggleAnswered(PrayerTopic prayer) async {
-    await dataService.toggleAnswered(prayer.id);
-    setState(() {});
   }
 
   /// _deletePrayer
@@ -164,17 +143,6 @@ class _PrayerListPageState extends State<PrayerListPage> {
               icon: _categoryIcon(widget.category),
             ),
 
-            // [필터 칩]: 중보/간구만 전체/진행 중/응답됨 필터 표시
-            if (_hasStatusFilter)
-              Row(
-                children: [
-                  _buildFilterChip('all', S.allPrayers, uiColors, primaryColor),
-                  const SizedBox(width: 8),
-                  _buildFilterChip('active', S.activePrayers, uiColors, primaryColor),
-                  const SizedBox(width: 8),
-                  _buildFilterChip('answered', S.answeredPrayers, uiColors, primaryColor),
-                ],
-              ),
             const SizedBox(height: 8),
 
             // [태그 필터 칩]
@@ -199,12 +167,25 @@ class _PrayerListPageState extends State<PrayerListPage> {
               );
             }),
 
-            // [카운트 표시]
+            // [카운트 + 추가 버튼]
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
-              child: Text(
-                S.prayerCount(prayers.length),
-                style: TextStyle(fontSize: 13, color: uiColors.sectionCount),
+              child: Row(
+                children: [
+                  Text(
+                    S.prayerCount(prayers.length),
+                    style: TextStyle(fontSize: 13, color: uiColors.sectionCount),
+                  ),
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: _navigateToAdd,
+                    child: Icon(
+                      Icons.add,
+                      size: 20,
+                      color: uiColors.cardTitle,
+                    ),
+                  ),
+                ],
               ),
             ),
 
@@ -214,42 +195,6 @@ class _PrayerListPageState extends State<PrayerListPage> {
             else
               ...prayers.map((prayer) => _buildPrayerCard(prayer, uiColors, primaryColor)),
           ],
-        ),
-      ),
-      // [FAB]: 기도 제목 추가 버튼
-      floatingActionButton: FloatingActionButton(
-        onPressed: _navigateToAdd,
-        backgroundColor: primaryColor,
-        child: const Icon(Icons.add, color: Colors.white),
-      ),
-    );
-  }
-
-  /// _buildFilterChip
-  ///
-  /// 역할: 필터 칩 위젯을 생성한다. 선택 상태에 따라 배경/텍스트 색상이 변경된다.
-  Widget _buildFilterChip(
-    String filter,
-    String label,
-    UIColors uiColors,
-    Color primaryColor,
-  ) {
-    final isSelected = _filter == filter;
-    return GestureDetector(
-      onTap: () => setState(() => _filter = filter),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? primaryColor : uiColors.chipBackground,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: isSelected ? Colors.white : uiColors.chipText,
-          ),
         ),
       ),
     );
@@ -345,7 +290,19 @@ class _PrayerListPageState extends State<PrayerListPage> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: GestureDetector(
-        onTap: () => _navigateToEdit(prayer),
+        onTap: () {
+          final now = DateTime.now();
+          if (_lastTapId == prayer.id &&
+              _lastTapTime != null &&
+              now.difference(_lastTapTime!).inMilliseconds < 300) {
+            _lastTapTime = null;
+            _lastTapId = null;
+            dataService.incrementPrayed(prayer.id).then((_) => setState(() {}));
+          } else {
+            _lastTapTime = now;
+            _lastTapId = prayer.id;
+          }
+        },
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
@@ -388,29 +345,14 @@ class _PrayerListPageState extends State<PrayerListPage> {
                           ),
                           const SizedBox(height: 6),
                         ],
-                        // [제목 + 응답 상태 아이콘 인라인]
-                        Row(
-                          children: [
-                            Icon(
-                              prayer.isAnswered
-                                  ? Icons.check_circle_rounded
-                                  : Icons.radio_button_unchecked,
-                              color: prayer.isAnswered ? Colors.green : uiColors.disabledText,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                prayer.title,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: uiColors.cardTitle,
-                                  decoration: TextDecoration.none,
-                                ),
-                              ),
-                            ),
-                          ],
+                        // [제목]
+                        Text(
+                          prayer.title,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: uiColors.cardTitle,
+                          ),
                         ),
                         if (prayer.content.isNotEmpty) ...[
                           const SizedBox(height: 4),
@@ -424,50 +366,13 @@ class _PrayerListPageState extends State<PrayerListPage> {
                             ),
                           ),
                         ],
-                        const SizedBox(height: 8),
-                        // [성경 말씀 카드]
-                        if (prayer.content.isNotEmpty)
-                          Builder(builder: (_) {
-                            final refs = BibleReferenceParser.findAll(prayer.content);
-                            if (refs.isEmpty) return const SizedBox.shrink();
-                            return Column(
-                              children: refs.map((ref) => Padding(
-                                padding: const EdgeInsets.only(top: 8),
-                                child: Container(
-                                  width: double.infinity,
-                                  decoration: BoxDecoration(
-                                    color: uiColors.cardBackground,
-                                    borderRadius: BorderRadius.circular(16),
-                                    boxShadow: uiColors.cardShadows,
-                                  ),
-                                  padding: const EdgeInsets.all(16),
-                                  child: BibleVerseCard(
-                                    reference: ref,
-                                    bibleService: bibleService,
-                                    maxLines: 3,
-                                  ),
-                                ),
-                              )).toList(),
-                            );
-                          }),
-                        // [날짜 — 오른쪽]
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text(
-                              _formatDate(prayer.createdAt),
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: uiColors.sectionCount,
-                              ),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
-                  // [팝업 메뉴]
+                  // [기도 횟수 체크 + 팝업 메뉴]
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
                   GestureDetector(
                     onTapDown: (details) {
                       final position = details.globalPosition;
@@ -479,16 +384,12 @@ class _PrayerListPageState extends State<PrayerListPage> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         items: [
                           PopupMenuItem(
-                            value: 'toggle',
+                            value: 'edit',
                             child: Row(
                               children: [
-                                Icon(
-                                  prayer.isAnswered ? Icons.refresh : Icons.check_circle_outline,
-                                  size: 20,
-                                  color: primaryColor,
-                                ),
+                                Icon(Icons.edit_outlined, size: 20, color: primaryColor),
                                 const SizedBox(width: 8),
-                                Text(prayer.isAnswered ? S.markActive : S.markAnswered),
+                                Text(S.edit),
                               ],
                             ),
                           ),
@@ -504,13 +405,88 @@ class _PrayerListPageState extends State<PrayerListPage> {
                           ),
                         ],
                       ).then((value) {
-                        if (value == 'toggle') _toggleAnswered(prayer);
+                        if (value == 'edit') _navigateToEdit(prayer);
                         if (value == 'delete') _deletePrayer(prayer);
                       });
                     },
                     child: Icon(Icons.more_vert, color: uiColors.listTileTrailingIcon, size: 20),
                   ),
+                  if (prayer.prayedCount > 0) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 2,
+                      runSpacing: 2,
+                      alignment: WrapAlignment.end,
+                      children: [
+                        if (prayer.prayedCount <= 5)
+                          ...List.generate(
+                            prayer.prayedCount,
+                            (_) => const Icon(
+                              Icons.check_circle_rounded,
+                              color: Colors.green,
+                              size: 16,
+                            ),
+                          )
+                        else ...[
+                          const Icon(
+                            Icons.check_circle_rounded,
+                            color: Colors.green,
+                            size: 16,
+                          ),
+                          Text(
+                            '×${prayer.prayedCount}',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.green,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
+                    ],
+                  ),
                 ],
+              ),
+              // [성경 말씀 카드]
+              if (prayer.content.isNotEmpty)
+                Builder(builder: (_) {
+                  final refs = BibleReferenceParser.findAll(prayer.content);
+                  if (refs.isEmpty) return const SizedBox.shrink();
+                  return Column(
+                    children: refs.map((ref) => Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: uiColors.cardBackground,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: uiColors.cardShadows,
+                        ),
+                        padding: const EdgeInsets.all(16),
+                        child: BibleVerseCard(
+                          reference: ref,
+                          bibleService: bibleService,
+                          collapsed: true,
+                        ),
+                      ),
+                    )).toList(),
+                  );
+                }),
+              // [날짜 — 오른쪽]
+              Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    _formatDate(prayer.createdAt),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: uiColors.sectionCount,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

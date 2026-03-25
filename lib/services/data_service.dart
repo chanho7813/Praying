@@ -111,6 +111,18 @@ class DataService {
     return updated;
   }
 
+  /// incrementPrayed
+  ///
+  /// 역할: 기도 횟수를 1 증가시킨다.
+  Future<PrayerTopic?> incrementPrayed(String id) async {
+    final prayer = _prayersBox.get(id);
+    if (prayer == null) return null;
+
+    final updated = prayer.copyWith(prayedCount: prayer.prayedCount + 1);
+    await _prayersBox.put(id, updated);
+    return updated;
+  }
+
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   // 태그
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

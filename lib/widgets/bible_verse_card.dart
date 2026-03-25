@@ -17,12 +17,14 @@ class BibleVerseCard extends StatefulWidget {
   final BibleReference reference;
   final BibleService bibleService;
   final int? maxLines;
+  final bool collapsed;
 
   const BibleVerseCard({
     super.key,
     required this.reference,
     required this.bibleService,
     this.maxLines,
+    this.collapsed = false,
   });
 
   @override
@@ -33,6 +35,7 @@ class _BibleVerseCardState extends State<BibleVerseCard> {
   bool _showNiv = false;
   String? _nivText;
   bool _nivLoading = false;
+  late bool _expanded;
 
   String? get _krvText => widget.bibleService.getVersesKrv(
         widget.reference.bookName,
@@ -59,6 +62,12 @@ class _BibleVerseCardState extends State<BibleVerseCard> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    _expanded = !widget.collapsed;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final uiColors = context.uiColors;
     final primaryColor = Theme.of(context).colorScheme.primary;
@@ -75,90 +84,96 @@ class _BibleVerseCardState extends State<BibleVerseCard> {
         : ref.displayReference;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // [좌측 강조선]
-            Container(
-              width: 3,
-              decoration: BoxDecoration(
-                color: primaryColor.withValues(alpha: 0.6),
-                borderRadius: BorderRadius.circular(2),
+      padding: EdgeInsets.zero,
+      child: GestureDetector(
+        behavior: widget.collapsed ? HitTestBehavior.opaque : HitTestBehavior.deferToChild,
+        onTap: widget.collapsed ? () => setState(() => _expanded = !_expanded) : null,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // [좌측 강조선]
+              Container(
+                width: 3,
+                decoration: BoxDecoration(
+                  color: primaryColor.withValues(alpha: 0.6),
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            // [내용]
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // [헤더: 참조명 + 번역본 토글]
-                  Row(
-                    children: [
-                      Icon(Icons.menu_book_rounded,
-                          size: 14, color: primaryColor.withValues(alpha: 0.7)),
-                      const SizedBox(width: 6),
-                      Expanded(
-                        child: Text(
-                          displayRef,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: primaryColor,
+              const SizedBox(width: 12),
+              // [내용]
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // [헤더: 참조명 + 번역본 토글]
+                    Row(
+                      children: [
+                        Icon(Icons.menu_book_rounded,
+                            size: 14, color: primaryColor.withValues(alpha: 0.7)),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            displayRef,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: primaryColor,
+                            ),
                           ),
                         ),
-                      ),
-                      // [번역본 토글 버튼]
-                      GestureDetector(
-                        onTap: _toggleTranslation,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: primaryColor.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(8),
+                        // [번역본 토글 버튼]
+                          GestureDetector(
+                            onTap: _toggleTranslation,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: primaryColor.withValues(alpha: 0.08),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: _nivLoading
+                                  ? SizedBox(
+                                      width: 12,
+                                      height: 12,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 1.5,
+                                        color: primaryColor,
+                                      ),
+                                    )
+                                  : Text(
+                                      translationLabel,
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                        color: primaryColor,
+                                      ),
+                                    ),
+                            ),
                           ),
-                          child: _nivLoading
-                              ? SizedBox(
-                                  width: 12,
-                                  height: 12,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 1.5,
-                                    color: primaryColor,
-                                  ),
-                                )
-                              : Text(
-                                  translationLabel,
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: primaryColor,
-                                  ),
-                                ),
+                      ],
+                    ),
+                    // [말씀 본문 — 펼쳐진 상태에서만]
+                    if (_expanded) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        verseText ?? S.verseNotFound,
+                        maxLines: widget.maxLines,
+                        overflow: widget.maxLines != null ? TextOverflow.ellipsis : null,
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.6,
+                          color: uiColors.cardBodyText,
+                          fontStyle:
+                              verseText == null ? FontStyle.italic : FontStyle.normal,
                         ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 6),
-                  // [말씀 본문]
-                  Text(
-                    verseText ?? S.verseNotFound,
-                    maxLines: widget.maxLines,
-                    overflow: widget.maxLines != null ? TextOverflow.ellipsis : null,
-                    style: TextStyle(
-                      fontSize: 13,
-                      height: 1.6,
-                      color: uiColors.cardBodyText,
-                      fontStyle:
-                          verseText == null ? FontStyle.italic : FontStyle.normal,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

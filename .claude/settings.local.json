@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter analyze:*)",
+      "Bash(find /c/Users/chanh/Desktop/Memorizing/lib -name *book* -o -name *name* -o -name *map*)",
+      "Bash(xargs grep:*)",
+      "Bash(python3:*)",
+      "Bash(flutter build:*)",
+      "Bash(keytool:*)",
+      "Bash(python -c \"import json; f=open\\(''assets/bible_krv.json'',''r'',encoding=''utf-8''\\); bible=json.load\\(f\\); print\\(''요한일서 1:9:'', bible[''요한일서''][''1''][''9'']\\); print\\(''데살로니가전서 5:18:'', bible[''데살로니가전서''][''5''][''18'']\\); print\\(''시편 150:6:'', bible[''시편''][''150''][''6'']\\); print\\(''디모데전서 2:1:'', bible[''디모데전서''][''2''][''1'']\\); print\\(''빌립보서 4:6:'', bible[''빌립보서''][''4''][''6'']\\)\")",
+      "Bash(py --version)",
+      "Bash(winget install:*)",
+      "Bash(\"/c/Users/chanh/AppData/Local/Programs/Python/Python312/python.exe\" -c \"\nimport json\nwith open\\('C:/Users/chanh/Desktop/praying/assets/bible_krv.json', 'r', encoding='utf-8'\\) as f:\n    b = json.load\\(f\\)\nprint\\('시편 150:6:', b['시편']['150']['6']\\)\nprint\\('데살로니가전서 5:18:', b['데살로니가전서']['5']['18']\\)\nprint\\('요한일서 1:9:', b['요한일서']['1']['9']\\)\nprint\\('디모데전서 2:1:', b['디모데전서']['2']['1']\\)\nprint\\('빌립보서 4:6:', b['빌립보서']['4']['6']\\)\n\")",
+      "Bash(\"/c/Users/chanh/AppData/Local/Programs/Python/Python312/python.exe\" -c \"\nimport json\nwith open\\('C:/Users/chanh/Desktop/praying/assets/bible_niv.json', 'r', encoding='utf-8'\\) as f:\n    b = json.load\\(f\\)\nprint\\('Psalms 150:6:', b['Psalms']['150']['6']\\)\nprint\\('1 Thessalonians 5:18:', b['1 Thessalonians']['5']['18']\\)\nprint\\('1 John 1:9:', b['1 John']['1']['9']\\)\nprint\\('1 Timothy 2:1:', b['1 Timothy']['2']['1']\\)\nprint\\('Philippians 4:6:', b['Philippians']['4']['6']\\)\n\")",
+      "Bash(\"/c/Users/chanh/AppData/Local/Programs/Python/Python312/python.exe\" -c \"\nimport json\nwith open\\('C:/Users/chanh/Desktop/praying/assets/bible_niv.json', 'r', encoding='utf-8'\\) as f:\n    b = json.load\\(f\\)\nprint\\('Psalms 150 keys:', list\\(b['Psalms']['150'].keys\\(\\)\\)\\)\nprint\\('Psalms 150:6:', b['Psalms']['150'].get\\('6', 'NOT FOUND'\\)\\)\nprint\\('1 Thess 5:18:', b['1 Thessalonians']['5']['18']\\)\nprint\\('1 John 1:9:', b['1 John']['1']['9']\\)\nprint\\('1 Tim 2:1:', b['1 Timothy']['2']['1']\\)\nprint\\('Phil 4:6:', b['Philippians']['4']['6']\\)\n\")",
+      "Bash(\"/c/Users/chanh/AppData/Local/Programs/Python/Python312/python.exe\" -c \"\nimport json\nwith open\\('C:/Users/chanh/Desktop/praying/assets/bible_niv.json', 'r', encoding='utf-8'\\) as f:\n    b = json.load\\(f\\)\nprint\\('Psalms 150:5:', b['Psalms']['150']['5']\\)\n\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(python:*)",
+      "Bash(py:*)",
+      "Bash(flutter --version)",
+      "Bash(ls ~/Desktop/Memorizing/android/app/src/main/res/mipmap-*/)",
+      "Bash(find ~/Desktop/Memorizing -name splash* -o -name launch* -o -name branding*)",
+      "Bash(find ~/Desktop/Memorizing/assets -name *.png -o -name *.svg -o -name *.jpg)",
+      "Bash(cp ~/Desktop/Memorizing/assets/images/The_Navigators.svg ~/Desktop/Praying/assets/images/)",
+      "Bash(cp ~/Desktop/Memorizing/assets/images/The_Navigators.png ~/Desktop/Praying/assets/images/)",
+      "Bash(cp ~/Desktop/Memorizing/assets/images/TheNavigators_Icon.png ~/Desktop/Praying/assets/images/)",
+      "Bash(cp ~/Desktop/Memorizing/assets/images/TheNavigators_Icon.svg ~/Desktop/Praying/assets/images/)",
+      "Bash(for dir:*)",
+      "Bash(do cp:*)",
+      "Bash(done)"
+    ]
+  }
+}
