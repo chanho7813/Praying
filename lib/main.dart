@@ -11,7 +11,9 @@ import 'services/data_service.dart';
 import 'services/bible_service.dart';
 import 'themes/color_themes.dart';
 import 'l10n/app_strings.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/splash_screen.dart';
+import 'utils/import_calvary_prayers.dart';
 import 'screens/prayer_list_page.dart';
 import 'screens/settings_page.dart';
 
@@ -46,6 +48,13 @@ void main() async {
   // [언어 복원]: 저장된 언어 코드로 languageNotifier 초기화
   final savedLang = dataService.getLanguage();
   languageNotifier.value = savedLang;
+
+  // [갈보리팀 기도제목 1회 import]
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool('calvary_imported') != true) {
+    await importCalvaryPrayers();
+    await prefs.setBool('calvary_imported', true);
+  }
 
   runApp(const MyApp());
 }
