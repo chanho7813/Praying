@@ -177,8 +177,8 @@
   "hotPaths": [
     {
       "path": "lib\\screens\\prayer_list_page.dart",
-      "accessCount": 5,
-      "lastAccessed": 1774484007400,
+      "accessCount": 6,
+      "lastAccessed": 1774485385020,
       "type": "file"
     },
     {
@@ -194,16 +194,16 @@
       "type": "file"
     },
     {
+      "path": "pubspec.yaml",
+      "accessCount": 2,
+      "lastAccessed": 1774485435573,
+      "type": "file"
+    },
+    {
       "path": "lib\\widgets",
       "accessCount": 1,
       "lastAccessed": 1774484012538,
       "type": "directory"
-    },
-    {
-      "path": "pubspec.yaml",
-      "accessCount": 1,
-      "lastAccessed": 1774484075237,
-      "type": "file"
     }
   ],
   "userDirectives": []

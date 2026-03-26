@@ -403,29 +403,20 @@ class _PrayerListPageState extends State<PrayerListPage> {
                   ),
                   if (prayer.prayedCount > 0) ...[
                     const SizedBox(width: 8),
-                    ...List.generate(
-                      prayer.prayedCount > 5 ? 1 : prayer.prayedCount,
-                      (_) => const Padding(
-                        padding: EdgeInsets.only(left: 2),
-                        child: Icon(
-                          Icons.check_circle_rounded,
-                          color: Colors.green,
-                          size: 16,
-                        ),
+                    const Icon(
+                      Icons.check_circle_rounded,
+                      color: Colors.green,
+                      size: 16,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      '×${prayer.prayedCount}',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.green,
                       ),
                     ),
-                    if (prayer.prayedCount > 5)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 4),
-                        child: Text(
-                          '×${prayer.prayedCount}',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.green,
-                          ),
-                        ),
-                      ),
                   ],
                 ],
               ),
