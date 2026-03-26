@@ -3,7 +3,7 @@ description: "기도 제목 관리 앱 - Praying Prayer Management App"
 
 publish_to: 'none'
 
-version: 1.4.0+10
+version: 1.4.1+11
 
 environment:
   sdk: ^3.10.1

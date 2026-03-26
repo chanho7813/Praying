@@ -32,7 +32,7 @@ class PageHeader extends StatelessWidget {
     required this.subtitle,
     required this.icon,
     this.titleColor,
-    this.bottomPadding = 28,
+    this.bottomPadding = 15,
   });
 
   @override

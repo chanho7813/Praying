@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1774362483056,
+  "lastScanned": 1774483707929,
   "projectRoot": "C:\\Users\\chanh\\Desktop\\Praying",
   "techStack": {
     "languages": [],
@@ -37,7 +37,7 @@
       "path": "android",
       "purpose": null,
       "fileCount": 9,
-      "lastAccessed": 1774362482779,
+      "lastAccessed": 1774483707894,
       "keyFiles": [
         "build.gradle.kts",
         "gradle.properties",
@@ -50,7 +50,7 @@
       "path": "assets",
       "purpose": "Static assets",
       "fileCount": 2,
-      "lastAccessed": 1774362482780,
+      "lastAccessed": 1774483707895,
       "keyFiles": [
         "bible_krv.json",
         "bible_niv.json"
@@ -60,7 +60,7 @@
       "path": "build",
       "purpose": "Build output",
       "fileCount": 2,
-      "lastAccessed": 1774362482780,
+      "lastAccessed": 1774483707895,
       "keyFiles": [
         "ca33f282d90356a564f3e3da52c97351.cache.dill.track.dill"
       ]
@@ -69,14 +69,14 @@
       "path": "ios",
       "purpose": null,
       "fileCount": 1,
-      "lastAccessed": 1774362482781,
+      "lastAccessed": 1774483707895,
       "keyFiles": []
     },
     "lib": {
       "path": "lib",
       "purpose": "Library code",
       "fileCount": 1,
-      "lastAccessed": 1774362482783,
+      "lastAccessed": 1774483707896,
       "keyFiles": [
         "main.dart"
       ]
@@ -85,7 +85,7 @@
       "path": "linux",
       "purpose": null,
       "fileCount": 2,
-      "lastAccessed": 1774362482784,
+      "lastAccessed": 1774483707896,
       "keyFiles": [
         "CMakeLists.txt"
       ]
@@ -94,14 +94,14 @@
       "path": "macos",
       "purpose": null,
       "fileCount": 1,
-      "lastAccessed": 1774362482785,
+      "lastAccessed": 1774483707896,
       "keyFiles": []
     },
     "test": {
       "path": "test",
       "purpose": "Test files",
       "fileCount": 1,
-      "lastAccessed": 1774362482785,
+      "lastAccessed": 1774483707897,
       "keyFiles": [
         "widget_test.dart"
       ]
@@ -110,7 +110,7 @@
       "path": "web",
       "purpose": null,
       "fileCount": 3,
-      "lastAccessed": 1774362482786,
+      "lastAccessed": 1774483707897,
       "keyFiles": [
         "favicon.png",
         "index.html",
@@ -121,7 +121,7 @@
       "path": "windows",
       "purpose": null,
       "fileCount": 2,
-      "lastAccessed": 1774362482786,
+      "lastAccessed": 1774483707897,
       "keyFiles": [
         "CMakeLists.txt"
       ]
@@ -130,7 +130,7 @@
       "path": "android\\app",
       "purpose": "Application code",
       "fileCount": 1,
-      "lastAccessed": 1774362482787,
+      "lastAccessed": 1774483707898,
       "keyFiles": [
         "build.gradle.kts"
       ]
@@ -139,7 +139,7 @@
       "path": "build\\app",
       "purpose": "Application code",
       "fileCount": 1,
-      "lastAccessed": 1774362482788,
+      "lastAccessed": 1774483707899,
       "keyFiles": [
         "deeplink.json"
       ]
@@ -148,7 +148,7 @@
       "path": "lib\\data",
       "purpose": "Data files",
       "fileCount": 1,
-      "lastAccessed": 1774362482790,
+      "lastAccessed": 1774483707899,
       "keyFiles": [
         "bible_book_names.dart"
       ]
@@ -157,7 +157,7 @@
       "path": "lib\\models",
       "purpose": "Data models",
       "fileCount": 1,
-      "lastAccessed": 1774362482852,
+      "lastAccessed": 1774483707900,
       "keyFiles": [
         "prayer_topic.dart"
       ]
@@ -166,7 +166,7 @@
       "path": "lib\\services",
       "purpose": "Business logic services",
       "fileCount": 3,
-      "lastAccessed": 1774362482896,
+      "lastAccessed": 1774483707900,
       "keyFiles": [
         "bible_reference_parser.dart",
         "bible_service.dart",
@@ -177,51 +177,33 @@
   "hotPaths": [
     {
       "path": "lib\\screens\\prayer_list_page.dart",
-      "accessCount": 62,
-      "lastAccessed": 1774410366712,
-      "type": "file"
-    },
-    {
-      "path": "lib\\widgets\\bible_verse_card.dart",
-      "accessCount": 20,
-      "lastAccessed": 1774408904928,
-      "type": "file"
-    },
-    {
-      "path": "lib\\screens\\add_prayer_page.dart",
-      "accessCount": 16,
-      "lastAccessed": 1774395161698,
-      "type": "file"
-    },
-    {
-      "path": "lib\\models\\prayer_topic.dart",
       "accessCount": 5,
-      "lastAccessed": 1774394659749,
+      "lastAccessed": 1774484007400,
       "type": "file"
+    },
+    {
+      "path": "lib\\main.dart",
+      "accessCount": 2,
+      "lastAccessed": 1774483820353,
+      "type": "file"
+    },
+    {
+      "path": "lib\\widgets\\page_header.dart",
+      "accessCount": 2,
+      "lastAccessed": 1774484043494,
+      "type": "file"
+    },
+    {
+      "path": "lib\\widgets",
+      "accessCount": 1,
+      "lastAccessed": 1774484012538,
+      "type": "directory"
     },
     {
       "path": "pubspec.yaml",
-      "accessCount": 5,
-      "lastAccessed": 1774411044353,
-      "type": "directory"
-    },
-    {
-      "path": "lib\\screens\\splash_screen.dart",
-      "accessCount": 2,
-      "lastAccessed": 1774410757636,
-      "type": "file"
-    },
-    {
-      "path": "lib\\services\\data_service.dart",
       "accessCount": 1,
-      "lastAccessed": 1774394668857,
+      "lastAccessed": 1774484075237,
       "type": "file"
-    },
-    {
-      "path": "lib",
-      "accessCount": 1,
-      "lastAccessed": 1774410741432,
-      "type": "directory"
     }
   ],
   "userDirectives": []
