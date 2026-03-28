@@ -3,7 +3,7 @@ import '../main.dart';
 /// 갈보리팀 기도제목 일괄 import (1회용)
 Future<void> importCalvaryPrayers() async {
   final ds = dataService;
-  const base = ['갈보리팀', '26년', '1학기'];
+  const base = ['갈보리팀'];
 
   // 팀 전체 기도제목
   final teamPrayers = [
