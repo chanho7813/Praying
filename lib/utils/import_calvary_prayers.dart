@@ -1,4 +1,3 @@
-import '../services/data_service.dart';
 import '../main.dart';
 
 /// 갈보리팀 기도제목 일괄 import (1회용)

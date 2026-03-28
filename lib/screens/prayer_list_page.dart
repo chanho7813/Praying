@@ -131,9 +131,26 @@ class _PrayerListPageState extends State<PrayerListPage> {
     final primaryColor = Theme.of(context).colorScheme.primary;
     final prayers = _getFilteredPrayers();
 
+    final allTags = dataService.getAllTags(widget.category);
+
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      body: SingleChildScrollView(
+      body: GestureDetector(
+        onHorizontalDragEnd: (details) {
+          if (allTags.isEmpty) return;
+          final tagList = <String?>[null, ...allTags];
+          final currentIndex = tagList.indexOf(_tagFilter);
+          int nextIndex;
+          if (details.velocity.pixelsPerSecond.dx < -200) {
+            nextIndex = (currentIndex + 1) % tagList.length;
+          } else if (details.velocity.pixelsPerSecond.dx > 200) {
+            nextIndex = (currentIndex - 1 + tagList.length) % tagList.length;
+          } else {
+            return;
+          }
+          setState(() => _tagFilter = tagList[nextIndex]);
+        },
+        child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -147,7 +164,6 @@ class _PrayerListPageState extends State<PrayerListPage> {
 
             // [태그 필터 칩]
             Builder(builder: (_) {
-              final allTags = dataService.getAllTags(widget.category);
               if (allTags.isEmpty) return const SizedBox.shrink();
               return Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -169,7 +185,7 @@ class _PrayerListPageState extends State<PrayerListPage> {
 
             // [카운트 + 추가 버튼]
             Padding(
-              padding: EdgeInsets.zero,
+              padding: const EdgeInsets.only(bottom: 12),
               child: Row(
                 children: [
                   Text(
@@ -196,6 +212,7 @@ class _PrayerListPageState extends State<PrayerListPage> {
               ...prayers.map((prayer) => _buildPrayerCard(prayer, uiColors, primaryColor)),
           ],
         ),
+      ),
       ),
     );
   }
