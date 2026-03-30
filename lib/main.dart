@@ -14,8 +14,7 @@ import 'l10n/app_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/splash_screen.dart';
 import 'utils/import_calvary_prayers.dart';
-import 'screens/prayer_list_page.dart';
-import 'screens/intercess_group_list_page.dart';
+import 'screens/group_list_page.dart';
 import 'screens/settings_page.dart';
 
 /// 전역 DataService 싱글턴
@@ -58,6 +57,18 @@ void main() async {
   if (prefs.getBool('calvary_imported') != true) {
     await importCalvaryPrayers();
     await prefs.setBool('calvary_imported', true);
+  }
+
+  // [갈보리팀 태그 마이그레이션] '26년','1학기' 제거 → 이름이 tags[1]이 됨
+  if (prefs.getBool('calvary_tags_migrated') != true) {
+    final prayers = dataService.getPrayersByGroup('intercession', '갈보리팀');
+    for (final p in prayers) {
+      final newTags = p.tags.where((t) => t != '26년' && t != '1학기').toList();
+      if (newTags.length != p.tags.length) {
+        await dataService.updatePrayer(p.copyWith(tags: newTags));
+      }
+    }
+    await prefs.setBool('calvary_tags_migrated', true);
   }
 
   runApp(const MyApp());
@@ -109,11 +120,11 @@ class _MainPageState extends State<MainPage> {
 
   // 탭 페이지 목록 — IndexedStack으로 상태 유지
   final List<Widget> _pages = const [
-    PrayerListPage(category: 'praise'),
-    PrayerListPage(category: 'thanks'),
-    IntercessGroupListPage(),
-    PrayerListPage(category: 'confession'),
-    PrayerListPage(category: 'petition'),
+    GroupListPage(category: 'praise'),
+    GroupListPage(category: 'thanks'),
+    GroupListPage(category: 'intercession'),
+    GroupListPage(category: 'confession'),
+    GroupListPage(category: 'petition'),
     SettingsPage(),
   ];
 
