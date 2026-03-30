@@ -21,6 +21,12 @@ dependencies:
   flutter_svg: ^2.0.17
   shared_preferences: ^2.5.4
   package_info_plus: ^8.3.0
+  shared_themes:
+    path: ../packages/shared_themes
+  shared_ui:
+    path: ../packages/shared_ui
+  bible_package:
+    path: ../packages/bible_package
 
 dev_dependencies:
   flutter_test:

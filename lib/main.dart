@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/splash_screen.dart';
 import 'utils/import_calvary_prayers.dart';
 import 'screens/prayer_list_page.dart';
+import 'screens/intercess_group_list_page.dart';
 import 'screens/settings_page.dart';
 
 /// 전역 DataService 싱글턴
@@ -40,6 +41,9 @@ void main() async {
   // [BibleService 초기화]: KRV 성경 JSON 로드
   bibleService = BibleService();
   await bibleService.init();
+
+  // [공유 테마 설정]: 공유 패키지에 테마 getter 등록
+  SharedThemesConfig.currentThemeGetter = () => dataService.getCurrentTheme();
 
   // [테마 복원]: 저장된 테마 이름으로 themeNotifier 초기화
   final savedTheme = dataService.getCurrentTheme();
@@ -79,7 +83,7 @@ class MyApp extends StatelessWidget {
               title: 'Praying',
               debugShowCheckedModeBanner: false,
               theme: currentTheme.toThemeData(),
-              home: const SplashScreen(),
+              home: SplashScreen(destination: () => const MainPage()),
             );
           },
         );
@@ -107,7 +111,7 @@ class _MainPageState extends State<MainPage> {
   final List<Widget> _pages = const [
     PrayerListPage(category: 'praise'),
     PrayerListPage(category: 'thanks'),
-    PrayerListPage(category: 'intercession'),
+    IntercessGroupListPage(),
     PrayerListPage(category: 'confession'),
     PrayerListPage(category: 'petition'),
     SettingsPage(),
@@ -149,11 +153,13 @@ class _MainPageState extends State<MainPage> {
         if (!didPop) _onBackPressed();
       },
       child: Scaffold(
-        body: SafeArea(
-          child: IndexedStack(
-            index: _currentIndex,
-            children: _pages,
-          ),
+        appBar: AppBar(
+          toolbarHeight: 0,
+          elevation: 0,
+        ),
+        body: IndexedStack(
+          index: _currentIndex,
+          children: _pages,
         ),
         bottomNavigationBar: ValueListenableBuilder<String>(
           valueListenable: languageNotifier,

@@ -144,6 +144,40 @@ class DataService {
         .toList();
   }
 
+  /// getGroups — 카테고리의 그룹 목록 (각 기도제목의 첫 번째 태그)
+  List<String> getGroups(String category) {
+    final groups = <String>{};
+    for (final p in getPrayersByCategory(category)) {
+      if (p.tags.isNotEmpty) groups.add(p.tags.first);
+    }
+    return groups.toList()..sort();
+  }
+
+  /// getSubTags — 특정 카테고리+그룹 내 하위 태그 목록 (두 번째 태그)
+  List<String> getSubTags(String category, String group) {
+    final subs = <String>{};
+    for (final p in getPrayersByCategory(category)) {
+      if (p.tags.isNotEmpty && p.tags.first == group && p.tags.length > 1) {
+        subs.add(p.tags[1]);
+      }
+    }
+    return subs.toList()..sort();
+  }
+
+  /// getPrayersByGroup — 특정 카테고리+그룹의 기도제목
+  List<PrayerTopic> getPrayersByGroup(String category, String group) {
+    return getPrayersByCategory(category)
+        .where((p) => p.tags.isNotEmpty && p.tags.first == group)
+        .toList();
+  }
+
+  /// getPrayersByGroupAndSub — 특정 카테고리+그룹+하위태그의 기도제목
+  List<PrayerTopic> getPrayersByGroupAndSub(String category, String group, String sub) {
+    return getPrayersByGroup(category, group)
+        .where((p) => p.tags.length > 1 && p.tags[1] == sub)
+        .toList();
+  }
+
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   // 설정 관리
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
