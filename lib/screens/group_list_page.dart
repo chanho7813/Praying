@@ -93,10 +93,16 @@ class _GroupListPageState extends State<GroupListPage> {
   Widget build(BuildContext context) {
     // 그룹 상세 뷰 (인라인 — 하단바 유지)
     if (_selectedGroup != null) {
-      return GroupDetailPage(
-        category: widget.category,
-        group: _selectedGroup!,
-        onBack: () => setState(() => _selectedGroup = null),
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) setState(() => _selectedGroup = null);
+        },
+        child: GroupDetailPage(
+          category: widget.category,
+          group: _selectedGroup!,
+          onBack: () => setState(() => _selectedGroup = null),
+        ),
       );
     }
 
