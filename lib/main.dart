@@ -118,20 +118,36 @@ class _MainPageState extends State<MainPage> {
   // 현재 선택된 탭 인덱스
   int _currentIndex = 0;
 
+  // 각 탭의 GroupListPage 상태에 접근하기 위한 키
+  final List<GlobalKey<GroupListPageState>> _groupKeys = List.generate(
+    5, (_) => GlobalKey<GroupListPageState>(),
+  );
+
   // 탭 페이지 목록 — IndexedStack으로 상태 유지
-  final List<Widget> _pages = const [
-    GroupListPage(category: 'praise'),
-    GroupListPage(category: 'thanks'),
-    GroupListPage(category: 'intercession'),
-    GroupListPage(category: 'confession'),
-    GroupListPage(category: 'petition'),
-    SettingsPage(),
-  ];
+  late final List<Widget> _pages;
+
+  @override
+  void initState() {
+    super.initState();
+    _pages = [
+      GroupListPage(key: _groupKeys[0], category: 'praise'),
+      GroupListPage(key: _groupKeys[1], category: 'thanks'),
+      GroupListPage(key: _groupKeys[2], category: 'intercession'),
+      GroupListPage(key: _groupKeys[3], category: 'confession'),
+      GroupListPage(key: _groupKeys[4], category: 'petition'),
+      const SettingsPage(),
+    ];
+  }
 
   /// _onBackPressed
   ///
   /// 역할: 뒤로가기 시 앱 종료 확인 다이얼로그를 표시한다.
+  /// 현재 탭의 GroupListPage가 상세 보기 중이면 목록으로 복귀, 아니면 종료 다이얼로그
   Future<bool> _onBackPressed() async {
+    if (_currentIndex < 5) {
+      final state = _groupKeys[_currentIndex].currentState;
+      if (state != null && state.goBack()) return false;
+    }
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(

@@ -16,11 +16,20 @@ class GroupListPage extends StatefulWidget {
   const GroupListPage({super.key, required this.category});
 
   @override
-  State<GroupListPage> createState() => _GroupListPageState();
+  State<GroupListPage> createState() => GroupListPageState();
 }
 
-class _GroupListPageState extends State<GroupListPage> {
+class GroupListPageState extends State<GroupListPage> {
   String? _selectedGroup;
+
+  /// 상세 보기 중이면 목록으로 복귀하고 true 반환, 아니면 false
+  bool goBack() {
+    if (_selectedGroup != null) {
+      setState(() => _selectedGroup = null);
+      return true;
+    }
+    return false;
+  }
 
   // 멀티탭 감지용
   int _tapCount = 0;
@@ -93,16 +102,10 @@ class _GroupListPageState extends State<GroupListPage> {
   Widget build(BuildContext context) {
     // 그룹 상세 뷰 (인라인 — 하단바 유지)
     if (_selectedGroup != null) {
-      return PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) setState(() => _selectedGroup = null);
-        },
-        child: GroupDetailPage(
-          category: widget.category,
-          group: _selectedGroup!,
-          onBack: () => setState(() => _selectedGroup = null),
-        ),
+      return GroupDetailPage(
+        category: widget.category,
+        group: _selectedGroup!,
+        onBack: () => setState(() => _selectedGroup = null),
       );
     }
 
