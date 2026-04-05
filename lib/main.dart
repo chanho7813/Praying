@@ -7,6 +7,7 @@
 //            lib/themes/color_themes.dart, lib/l10n/app_strings.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'services/data_service.dart';
 import 'services/bible_service.dart';
 import 'themes/color_themes.dart';
@@ -31,7 +32,8 @@ final ValueNotifier<AppColorTheme> themeNotifier =
 ///
 /// 역할: 앱 부트스트랩 — DataService 초기화 후 MyApp을 실행한다.
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   // [DataService 초기화]: Hive 초기화 + Box 열기
   dataService = DataService();
@@ -70,6 +72,10 @@ void main() async {
     }
     await prefs.setBool('calvary_tags_migrated', true);
   }
+
+  // 네이티브 스플래시 최소 1초 유지
+  await Future.delayed(const Duration(seconds: 1));
+  FlutterNativeSplash.remove();
 
   runApp(const MyApp());
 }

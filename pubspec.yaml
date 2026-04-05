@@ -27,6 +27,7 @@ dependencies:
     path: ../packages/shared_ui
   bible_package:
     path: ../packages/bible_package
+  flutter_native_splash: ^2.4.7
 
 dev_dependencies:
   flutter_test:
