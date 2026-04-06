@@ -36,9 +36,11 @@ packages:
   bible_package:
     dependency: "direct main"
     description:
-      path: "../packages/bible_package"
-      relative: true
-    source: path
+      path: bible_package
+      ref: HEAD
+      resolved-ref: a6705b32a422c75555f03b8d269dbeea6bc32514
+      url: "https://github.com/chanho7813/packages.git"
+    source: git
     version: "0.0.0"
   boolean_selector:
     dependency: transitive
@@ -450,16 +452,20 @@ packages:
   shared_themes:
     dependency: "direct main"
     description:
-      path: "../packages/shared_themes"
-      relative: true
-    source: path
+      path: shared_themes
+      ref: HEAD
+      resolved-ref: a6705b32a422c75555f03b8d269dbeea6bc32514
+      url: "https://github.com/chanho7813/packages.git"
+    source: git
     version: "0.0.0"
   shared_ui:
     dependency: "direct main"
     description:
-      path: "../packages/shared_ui"
-      relative: true
-    source: path
+      path: shared_ui
+      ref: HEAD
+      resolved-ref: a6705b32a422c75555f03b8d269dbeea6bc32514
+      url: "https://github.com/chanho7813/packages.git"
+    source: git
     version: "0.0.0"
   sky_engine:
     dependency: transitive

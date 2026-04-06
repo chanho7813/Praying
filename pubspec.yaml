@@ -22,11 +22,17 @@ dependencies:
   shared_preferences: ^2.5.4
   package_info_plus: ^8.3.0
   shared_themes:
-    path: ../packages/shared_themes
+    git:
+      url: https://github.com/chanho7813/packages.git
+      path: shared_themes
   shared_ui:
-    path: ../packages/shared_ui
+    git:
+      url: https://github.com/chanho7813/packages.git
+      path: shared_ui
   bible_package:
-    path: ../packages/bible_package
+    git:
+      url: https://github.com/chanho7813/packages.git
+      path: bible_package
   flutter_native_splash: ^2.4.7
 
 dev_dependencies:
